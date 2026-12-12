@@ -49,3 +49,7 @@ Added the ninth expertise record for AutoIt v3, Batch scripting and PowerShell. 
 The nine expertise areas are retained. UMDH and GFlags heap-snapshot comparison, long-run allocation-delta analysis and suspected memory leak reporting are documented alongside ProcDump and WinDbg within Windows diagnostics. The existing Automation & Scripting area is unchanged.
 
 Local JDK 21 with `javac --release 17`: **55 checks passed**. Chromium tests of the generated page with local assets inlined confirmed three columns at 1160, 1440 and 1920 px; two columns with a full-width final card at 768 and 1024 px; one column at 320, 390 and 720 px. UMDH search, reset, diagnostics filtering and the diagnostic detail dialog passed. The local dark-mode grid was visually inspected. These checks are simulated viewports, not physical-device tests or live deployment verification. The existing theme, cursor, rotation and interaction scripts were not modified.
+
+## Expertise ordering update
+
+The nine expertise areas now begin with database QA, Automation & Scripting, and Windows diagnostics. The remaining areas retain their relative order. The homepage, detailed case-study index and recruiter brief share the same source ordering. Regression checks cover the prioritized automation placement; hosted verification runs with the main-branch deployment. Styling, animation assets and case content are unchanged.

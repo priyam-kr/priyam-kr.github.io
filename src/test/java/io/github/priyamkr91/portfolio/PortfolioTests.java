@@ -22,6 +22,7 @@ public final class PortfolioTests {
         Content content=Content.load();
         PortfolioBuilder builder=new PortfolioBuilder(content);
         check(content.cases().size()==9,"Nine expertise records loaded");
+        check(content.cases().subList(0,3).stream().map(Content.Expertise::id).toList().equals(List.of("database-migrations","automation-scripting","crash-diagnostics")),"Automation is prioritized in the top three expertise areas");
         check(content.profile().siteUrl().equals("https://priyam-kr.github.io/"),"Requested organization website address");
         check(Content.siteUrl("https://example.com/portfolio").equals("https://example.com/portfolio/"),"Website base path normalized");
         rejects(()->Content.https("javascript:alert(1)"),"Non-HTTPS profile URL rejected");
@@ -41,6 +42,11 @@ public final class PortfolioTests {
             check(automation.tools().equals(List.of("AutoIt v3","Batch scripting","PowerShell")),"Three scripting skills recorded");
             check(home.contains("data-case=\"automation-scripting\"")&&home.contains("case-template-automation-scripting"),"Automation card and dialog generated");
             check(home.contains("9 practice areas"),"Nine-area count displayed");
+            check(home.indexOf("data-case=\"database-migrations\"")<home.indexOf("data-case=\"automation-scripting\"")&&home.indexOf("data-case=\"automation-scripting\"")<home.indexOf("data-case=\"crash-diagnostics\""),"Automation is the second homepage card");
+            String orderedStudies=Files.readString(output.resolve("case-studies.html"));
+            check(orderedStudies.indexOf("id=\"database-migrations\"")<orderedStudies.indexOf("id=\"automation-scripting\"")&&orderedStudies.indexOf("id=\"automation-scripting\"")<orderedStudies.indexOf("id=\"crash-diagnostics\""),"Automation is the second detailed expertise area");
+            String orderedProfile=Files.readString(output.resolve("profile.html"));
+            check(orderedProfile.indexOf("<strong>Database testing &amp; data integrity.")<orderedProfile.indexOf("<strong>Automation &amp; Scripting.")&&orderedProfile.indexOf("<strong>Automation &amp; Scripting.")<orderedProfile.indexOf("<strong>Windows diagnostics &amp; troubleshooting."),"Automation is the second recruiter capability");
             String detailPage=Files.readString(output.resolve("case-studies.html"));
             String recruiter=Files.readString(output.resolve("profile.html"));
             for(String tool:automation.tools()) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Scripting skill present across all content pages: "+tool);
