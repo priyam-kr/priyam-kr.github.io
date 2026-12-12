@@ -39,3 +39,7 @@ Published on **12 December 2026** at **https://priyam-kr.github.io/**.
 Live Chrome verification confirmed the enhanced homepage (`java-2.0`), dark theme and running motion, light/dark switching, the visible animated QA cursor with the native cursor hidden, native-pointer restoration when motion is paused, PostgreSQL search returning the database area, the expertise dialog, the full case-study page with eight areas, and the recruiter brief. The public site is accessible at the organization address above.
 
 All **62 repository files** were checked against the prepared project. The browser editor added a final newline to some text files; no source content was otherwise changed. The previously published personal-account repository was not edited.
+
+## Java 2.1: Automation & Scripting update
+
+Added the ninth expertise record for AutoIt v3, Batch scripting and PowerShell. The new content presents broad script-development and script-assisted testing experience without naming particular internal scripts or products. The homepage, case-study page and recruiter brief include the three skills. All 47 checks passed in a local build using JDK 21 with `javac --release 17`. Local Chromium navigation was blocked by the environment; the Java regression checks verify generation and content coverage, not live browser behavior. The existing search, theme and animation assets are unchanged. Public deployment of this update is pending.

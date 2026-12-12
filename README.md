@@ -10,7 +10,7 @@ Java reads the profile and expertise records, validates them, and generates the 
 
 ## What the portfolio includes
 
-- Eight QA practice areas, supporting case studies and a printable recruiter brief.
+- Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell), supporting case studies and a printable recruiter brief.
 - Dark and light themes, a QA cursor, motion controls and responsive layouts.
 - An animated Testing Lens that cycles through data, live media and diagnostics approximately every five seconds.
 - Search and category filtering to find relevant experience quickly.

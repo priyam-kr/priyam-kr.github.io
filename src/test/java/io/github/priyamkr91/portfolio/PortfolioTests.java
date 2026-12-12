@@ -21,7 +21,7 @@ public final class PortfolioTests {
     public static void main(String[] args) throws Exception {
         Content content=Content.load();
         PortfolioBuilder builder=new PortfolioBuilder(content);
-        check(content.cases().size()==8,"Eight expertise records loaded");
+        check(content.cases().size()==9,"Nine expertise records loaded");
         check(content.profile().siteUrl().equals("https://priyam-kr.github.io/"),"Requested organization website address");
         check(Content.siteUrl("https://example.com/portfolio").equals("https://example.com/portfolio/"),"Website base path normalized");
         rejects(()->Content.https("javascript:alert(1)"),"Non-HTTPS profile URL rejected");
@@ -34,9 +34,16 @@ public final class PortfolioTests {
         try {
             builder.build(output); check(true,"Local links, fragments, IDs and excluded content validated");
             String home=Files.readString(output.resolve("index.html"));
-            check(count(home,"class=\"case-card\" data-category=")==8,"Eight generated cards");
-            check(count(home,"<template id=\"case-template-")==8,"Eight generated dialogs");
-            check(count(Files.readString(output.resolve("case-studies.html")),"class=\"full-study\" id=")==8,"Eight standalone studies");
+            check(count(home,"class=\"case-card\" data-category=")==9,"Nine generated cards");
+            check(count(home,"<template id=\"case-template-")==9,"Nine generated dialogs");
+            check(count(Files.readString(output.resolve("case-studies.html")),"class=\"full-study\" id=")==9,"Nine standalone studies");
+            var automation=content.cases().stream().filter(c->c.id().equals("automation-scripting")).findFirst().orElseThrow();
+            check(automation.tools().equals(List.of("AutoIt v3","Batch scripting","PowerShell")),"Three scripting skills recorded");
+            check(home.contains("data-case=\"automation-scripting\"")&&home.contains("case-template-automation-scripting"),"Automation card and dialog generated");
+            check(home.contains("9 practice areas"),"Nine-area count displayed");
+            String detailPage=Files.readString(output.resolve("case-studies.html"));
+            String recruiter=Files.readString(output.resolve("profile.html"));
+            for(String tool:automation.tools()) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Scripting skill present across all content pages: "+tool);
             check(home.contains("data-signal-tab=\"data\"")&&home.contains("data-signal-tab=\"media\"")&&home.contains("data-signal-tab=\"diagnostics\""),"Three Testing Lens tabs");
             check(home.contains("<span class=\"db-name\">PostgreSQL</span>"),"Single-line PostgreSQL markup");
             check(home.contains("data-theme=\"dark\"")&&home.contains("Motion on"),"Dark theme and motion defaults");

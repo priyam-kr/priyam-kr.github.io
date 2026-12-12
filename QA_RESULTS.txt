@@ -44,3 +44,54 @@ PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
 Java checks passed: 41
 Generated 8 expertise areas, 4 pages and 6 assets in /workspace/scratch/8cf37634177d/java-portfolio/Priyam_Kumar_Java_Portfolio/docs
+
+Java 2.1 update - local JDK 21, javac --release 17
+PASS: Nine expertise records loaded
+PASS: Requested organization website address
+PASS: Website base path normalized
+PASS: Non-HTTPS profile URL rejected
+PASS: Credentials in profile URL rejected
+PASS: Invalid website base rejected
+PASS: HTML escaping
+PASS: JSON script-context escaping
+PASS: Strict template token validation
+PASS: Local links, fragments, IDs and excluded content validated
+PASS: Nine generated cards
+PASS: Nine generated dialogs
+PASS: Nine standalone studies
+PASS: Three scripting skills recorded
+PASS: Automation card and dialog generated
+PASS: Nine-area count displayed
+PASS: Scripting skill present across all content pages: AutoIt v3
+PASS: Scripting skill present across all content pages: Batch scripting
+PASS: Scripting skill present across all content pages: PowerShell
+PASS: Three Testing Lens tabs
+PASS: Single-line PostgreSQL markup
+PASS: Dark theme and motion defaults
+PASS: Five-second rotation and animated transition retained
+PASS: Published asset matches source: style.css
+PASS: Published asset matches source: experience.css
+PASS: Published asset matches source: site.js
+PASS: Published asset matches source: experience.js
+PASS: Published asset matches source: enhancement.css
+PASS: Published asset matches source: favicon.svg
+PASS: Recruiter brief points to requested URL
+PASS: GitHub Pages static output marker
+PASS: Deterministic page: index
+PASS: Unique canonical URL: index
+PASS: Deterministic page: case-studies
+PASS: Unique canonical URL: case-studies
+PASS: Deterministic page: profile
+PASS: Unique canonical URL: profile
+PASS: Deterministic page: 404
+PASS: Unique canonical URL: 404
+PASS: Sitemap includes the three content pages
+PASS: Sitemap excludes error page and includes recruiter brief
+PASS: Crawler instructions point to correct sitemap
+PASS: Editing profile name safely changes generated page
+PASS: Editing role safely changes recruiter brief
+PASS: Broken local link stops the build
+PASS: Duplicate IDs stop the build
+PASS: Excluded portfolio content stops the build
+Java checks passed: 47
+Generated 9 expertise areas, 4 pages and 6 assets in docs
