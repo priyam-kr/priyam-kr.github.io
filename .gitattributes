@@ -1,0 +1,5 @@
+# Recognize Java source files
+*.java linguist-language=Java linguist-detectable=true
+
+# Exclude automatically generated website files
+docs/** linguist-generated=true
