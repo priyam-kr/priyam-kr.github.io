@@ -30,4 +30,12 @@ Desktop Chromium checks passed for the generated enhanced pages on 12 December 2
 
 Responsive viewport checks passed at 320, 390 and 768 px using same-origin browser frames. No horizontal overflow was found; the phone menu and theme controls worked; the PostgreSQL label stayed on one line; and skill search returned the expected database area. A missing mobile heading line break was fixed and rechecked. These are viewport simulations, not physical-device tests.
 
-The public deployment is pending in this initial publication record. See the Actions run for the deployment result.
+## Public release
+
+Published on **12 December 2026** at **https://priyam-kr.github.io/**.
+
+[GitHub Actions run 48955189854](https://github.com/priyam-kr/priyam-kr.github.io/actions/runs/48955189854) completed successfully. The hosted build used Temurin **Java 17.0.21**, passed all **41 Java checks**, generated the website from source, and deployed it to GitHub Pages.
+
+Live Chrome verification confirmed the enhanced homepage (`java-2.0`), dark theme and running motion, light/dark switching, the visible animated QA cursor with the native cursor hidden, native-pointer restoration when motion is paused, PostgreSQL search returning the database area, the expertise dialog, the full case-study page with eight areas, and the recruiter brief. The public site is accessible at the organization address above.
+
+All **62 repository files** were checked against the prepared project. The browser editor added a final newline to some text files; no source content was otherwise changed. The previously published personal-account repository was not edited.
