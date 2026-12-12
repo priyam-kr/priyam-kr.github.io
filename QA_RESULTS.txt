@@ -95,3 +95,15 @@ PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
 Java checks passed: 47
 Generated 9 expertise areas, 4 pages and 6 assets in docs
+
+Java 2.2 update - local JDK 21, javac --release 17
+PASS: Crash and heap diagnostics remain in one expertise record
+PASS: Long-run heap-delta investigation described accurately
+PASS: Diagnostic tool present across all content pages: UMDH
+PASS: Diagnostic tool present across all content pages: GFlags
+PASS: Diagnostic tool present across all content pages: ProcDump
+PASS: Diagnostic tool present across all content pages: WinDbg
+PASS: Responsive three/two/one column layout contract
+PASS: Updated layout cache version
+Java checks passed: 55
+Generated 9 expertise areas, 4 pages and 6 assets

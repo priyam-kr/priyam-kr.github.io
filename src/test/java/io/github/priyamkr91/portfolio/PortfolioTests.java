@@ -44,6 +44,13 @@ public final class PortfolioTests {
             String detailPage=Files.readString(output.resolve("case-studies.html"));
             String recruiter=Files.readString(output.resolve("profile.html"));
             for(String tool:automation.tools()) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Scripting skill present across all content pages: "+tool);
+            var diagnostics=content.cases().stream().filter(c->c.id().equals("crash-diagnostics")).findFirst().orElseThrow();
+            check(diagnostics.tools().containsAll(List.of("ProcDump","WinDbg","UMDH (User-Mode Dump Heap)","GFlags")),"Crash and heap diagnostics remain in one expertise record");
+            check(diagnostics.evidence().contains("heap snapshots")&&diagnostics.evidence().contains("allocation deltas")&&diagnostics.evidence().contains("suspected memory leaks"),"Long-run heap-delta investigation described accurately");
+            for(String tool:List.of("UMDH","GFlags","ProcDump","WinDbg")) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Diagnostic tool present across all content pages: "+tool);
+            String layout=Files.readString(output.resolve("assets/enhancement.css"));
+            check(layout.contains("flex-wrap: wrap")&&layout.contains("calc((100% - 48px) / 3)")&&layout.contains("calc((100% - 24px) / 2)")&&layout.contains("flex-basis: 100%"),"Responsive three/two/one column layout contract");
+            check(home.contains("assets/enhancement.css?v=2.2"),"Updated layout cache version");
             check(home.contains("data-signal-tab=\"data\"")&&home.contains("data-signal-tab=\"media\"")&&home.contains("data-signal-tab=\"diagnostics\""),"Three Testing Lens tabs");
             check(home.contains("<span class=\"db-name\">PostgreSQL</span>"),"Single-line PostgreSQL markup");
             check(home.contains("data-theme=\"dark\"")&&home.contains("Motion on"),"Dark theme and motion defaults");

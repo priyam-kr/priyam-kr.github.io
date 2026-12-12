@@ -10,8 +10,8 @@ Java reads the profile and expertise records, validates them, and generates the 
 
 ## What the portfolio includes
 
-- Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell), supporting case studies and a printable recruiter brief.
-- Dark and light themes, a QA cursor, motion controls and responsive layouts.
+- Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell) and Windows diagnostics (ProcDump, WinDbg, UMDH and GFlags), supporting case studies and a printable recruiter brief.
+- Dark and light themes, a QA cursor, motion controls and responsive expertise cards arranged in three columns on wide screens, two on tablets, and one on phones, with balanced partial rows.
 - An animated Testing Lens that cycles through data, live media and diagnostics approximately every five seconds.
 - Search and category filtering to find relevant experience quickly.
 - Separate page titles, descriptions, canonical URLs, a sitemap and crawler instructions.
