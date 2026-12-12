@@ -53,3 +53,7 @@ Local JDK 21 with `javac --release 17`: **55 checks passed**. Chromium tests of 
 ## Expertise ordering update
 
 The nine expertise areas now begin with database QA, Automation & Scripting, and Windows diagnostics. The remaining areas retain their relative order. The homepage, detailed case-study index and recruiter brief share the same source ordering. Regression checks cover the prioritized automation placement; hosted verification runs with the main-branch deployment. Styling, animation assets and case content are unchanged.
+
+## ANTS Memory Profiler update
+
+Added ANTS Memory Profiler to the existing Windows diagnostics expertise, describing managed .NET memory profiling as complementary to UMDH heap-delta analysis and ProcDump crash capture. The homepage, detail view, technical toolkit, recruiter brief, and search content include the tool. No new expertise area, layout change, or unverified profiling outcome is claimed. Automated checks verify the tool's presence and the distinction between managed profiling and UMDH heap analysis. The deployment workflow provides hosted verification.
