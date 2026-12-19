@@ -1,43 +1,123 @@
-<body id="top">@@NAV@@<main id="main">
-      <section class="hero wrap" aria-labelledby="hero-heading">
-        <div class="hero-copy"><p class="hero-name">@@NAME@@<span>Quality assurance, with a systems mindset.</span></p><p class="eyebrow hero-eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> QA ENGINEER · SYSTEMS, DATA & DIAGNOSTICS</p><h1 id="hero-heading">Complex systems.<br><span>Clear evidence.</span></h1><p class="hero-intro">I’m <strong>@@FIRST_NAME@@</strong>, a QA Engineer connecting functional testing, scripting, data integrity, real-time workflows and diagnostics to understand how the whole product behaves.</p><p class="focus-line"><span>My focus:</span> <span class="focus-word" data-focus-word aria-hidden="true">functionality</span><span class="visually-hidden">functionality, data integrity, live workflows and reliability.</span></p><div class="hero-actions"><a class="btn btn-ink" href="#work">Explore my expertise</a><a class="btn btn-outline" href="profile.html"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>Recruiter brief</a></div><div class="hero-meta"><span>Full-time QA since <strong>March 2026</strong></span><span>B.Tech. <strong>Computer Science</strong></span></div></div>
-        @@TESTING_LENS@@
-      </section>
-      <section class="recruiter-overview wrap" aria-labelledby="overview-heading">
-        <div class="overview-intro"><p class="eyebrow">THE VALUE I BRING</p><h2 id="overview-heading">Quality across the connections.</h2><a class="text-link" href="profile.html">Read my professional profile<span class="plus" aria-hidden="true">+</span></a></div>
-        <a class="overview-item" href="#work" data-focus-area="data"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg><h3>Trust the data.</h3><p>Validate what moves, persists and recovers across databases.</p><span>Explore data QA</span></a>
-        <a class="overview-item" href="#work" data-focus-area="systems"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Follow the system.</h3><p>Test the application, live workflow and devices together.</p><span>Explore systems QA</span></a>
-        <a class="overview-item" href="#work" data-focus-area="diagnostics"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></svg><h3>Explain the failure.</h3><p>Turn symptoms into repeatable steps and useful evidence.</p><span>Explore diagnostics</span></a>
-      </section>
-      <div class="focus-strip"><div class="wrap"><span>Software ↔ systems</span><p>Functional & regression</p><p>Database integrity</p><p>Real-time workflows</p><p>Windows diagnostics</p></div></div>
-      <section class="section work-section" id="work"><div class="wrap"><div class="section-heading" data-reveal><div><p class="eyebrow">QA CAPABILITIES</p><h2>A wider view of quality.</h2></div><p>Explore the disciplines I work across, and the hands-on experience behind them.</p></div>
-      <div class="work-search" data-work-search-controls hidden>
-        <div class="search-intro"><label for="work-search">Find the experience you need.</label><p id="work-search-help">Search a skill, tool or workflow. Try AutoIt, PostgreSQL or UMDH.</p></div>
-        <div class="search-field"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="work-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search my QA experience" aria-describedby="work-search-help" aria-controls="case-grid"><button type="button" data-clear-search aria-label="Clear search" hidden><span aria-hidden="true">×</span></button></div>
+<body data-initial="@@INITIAL@@">
+@@ICONS@@
+@@NAV@@
+<main id="main" aria-label="Priyam’s desktop">
+<section id="top" data-title="My Portfolio" data-icon="pc">
+  <div class="menu-row">
+    <button data-menu="File">File</button><button data-menu="Edit">Edit</button>
+    <button data-menu="View">View</button><button data-menu="Favorites">Favorites</button>
+    <button data-menu="Tools">Tools</button><button data-menu="Help">Help</button>
+    <button id="phone-theme" data-action="theme" data-pic="moon" aria-label="Dark mode"></button>
+    <span data-pic="flag"></span>
+  </div>
+  <div class="toolbar">
+    <button data-action="back" data-pic="back" aria-label="Back" title="Back">Back</button>
+    <button data-action="forward" data-pic="forward" aria-label="Forward" title="Forward"></button>
+    <button data-action="show" data-pic="up" title="Up to Desktop" aria-label="Up to Desktop"></button>
+    <i></i><button data-action="search" data-pic="search">Search</button>
+    <button data-action="folders" data-pic="folder" aria-pressed="true">Folders</button>
+    <i></i><button data-menu="Views" data-pic="views" aria-label="Change view" title="Change view"></button>
+  </div>
+  <div class="address">
+    <label for="path">Address</label>
+    <div><img src="assets/computer.webp" alt=""><select id="path" aria-label="Address">
+      <option value="top">My Portfolio</option><option value="work">My Portfolio &#92; QA Expertise</option>
+      <option value="toolkit">My Portfolio &#92; My Toolkit</option><option value="approach">My Portfolio &#92; Test Process</option>
+      <option value="about">My Portfolio &#92; About Me</option><option value="profile">My Portfolio &#92; My Résumé</option>
+      <option value="contact">My Portfolio &#92; Contact Me</option>
+    </select></div>
+    <button data-action="go" data-pic="go">Go</button>
+  </div>
+  <div class="explorer">
+    <aside id="folders">
+      <details open>
+        <summary>Portfolio Tasks</summary>
+        <div>
+          <a href="#profile" data-pic="resume">View my résumé</a>
+          <button data-action="print" data-pic="printer">Print or save PDF</button>
+          <a href="mailto:@@EMAIL@@" data-pic="mail">Send me an email</a>
+        </div>
+      </details>
+      <details open>
+        <summary>Other Places</summary>
+        <div>
+          <a data-pic="linkedin" href="@@LINKEDIN@@" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-pic="github" href="@@GITHUB@@" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </details>
+      @@TESTING_LENS@@
+    </aside>
+    <div class="home">
+      <header class="welcome">
+        <img src="assets/computer.webp" width="144" height="144" alt="">
+        <div><h1>@@NAME@@</h1><p class="role">@@PROFILE_ROLE@@</p>
+        <p>I test Windows applications, live broadcast workflows and the databases behind them.</p></div>
+      </header>
+      <div class="group">
+        <h2>My Work</h2>
+        <div class="tiles">
+          <a href="#work" data-pic="expertise">QA Expertise</a>
+          <a href="#toolkit" data-pic="tools">My Toolkit</a>
+          <a href="#approach" data-pic="checklist">Test Process</a>
+        </div>
       </div>
-      <div class="work-toolbar"><div class="work-filters" role="group" aria-label="Filter expertise areas"><button data-filter="all" aria-pressed="true">All areas</button><button data-filter="systems" aria-pressed="false">Systems & media</button><button data-filter="data" aria-pressed="false">Data</button><button data-filter="diagnostics" aria-pressed="false">Diagnostics</button><button data-filter="product" aria-pressed="false">Product QA</button></div><span id="work-count" aria-live="polite" aria-atomic="true">@@CASE_COUNT@@ practice areas</span></div>
-      <div class="case-grid" id="case-grid">@@CARDS@@</div>
-      <div class="work-empty" data-work-empty hidden><h3>No matches for this search.</h3><p>Try a broader term or clear the filters to explore all my QA practice areas.</p><button class="btn btn-outline" type="button" data-reset-work>Show all experience</button></div>
-      <p class="work-footnote">Each area combines my testing knowledge, practical methods and examples from hands-on work.</p>
-      </div></section>
-      <section class="expertise-section section" id="expertise"><div class="wrap"><div class="section-heading" data-reveal><div><p class="eyebrow">MY TECHNICAL TOOLKIT</p><h2>Comfortable across<br>the whole system.</h2></div><p>I connect application behavior with the configuration, data, and devices that shape it.</p></div>
-      <div class="expertise-grid">
-        <article data-reveal><span class="expertise-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></svg></span><h3>Testing & automation</h3><p>Functional, regression, exploratory and integration testing, supported by practical scripting, configuration checks, defect reproduction and fix verification.</p><ul class="tool-chips" aria-label="Scripting tools"><li>AutoIt v3</li><li>Batch scripting</li><li>PowerShell</li></ul><div class="expertise-detail">Test execution · UI consistency · Persistence · Access rules</div></article>
-        <article data-reveal><span class="expertise-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></span><h3>Data & databases</h3><p>Data validation with SQL, database migrations, backup and restore workflows, connection troubleshooting and consistency across application and storage layers.</p><ul class="tool-chips" aria-label="Tools and methods"><li>SQL Server</li><li>PostgreSQL</li><li>SQLite</li><li>MySQL</li><li>pgAdmin</li><li>MySQL Workbench</li></ul></article>
-        <article data-reveal><span class="expertise-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/><path d="M3 3h3m12 0h3M3 21h3m12 0h3"/></svg></span><h3>Failure investigation</h3><p>Crash-dump capture, exception inspection, heap snapshots, allocation-delta analysis and managed-memory profiling.</p><ul class="tool-chips" aria-label="Tools and methods"><li>ProcDump</li><li>WinDbg</li><li>UMDH</li><li>GFlags</li><li>ANTS Memory Profiler</li><li>Windows SDK</li><li>Event Viewer</li><li>Task Manager</li></ul></article>
-        <article data-reveal><span class="expertise-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 2-3h2"/></svg></span><h3>Broadcast & live media</h3><p>Live meetings, guest state, return feeds, audio and video, playlist and playout behavior, and frame-format comparisons.</p><ul class="tool-chips" aria-label="Tools and methods"><li>FFmpeg / ffplay</li><li>MediaMTX</li><li>AJA</li><li>DeckLink</li><li>RTSP / RTMP / SRT</li></ul></article>
-      </div><div class="documentation-bar"><div><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg><h3>Evidence that travels well.</h3></div><p>Test cases, execution guides, screenshots, recordings and clear status reports—organized so another person can repeat the work.</p><span>Excel · Word · Markdown</span></div></div></section>
-      <section class="approach-section section" id="approach"><div class="wrap"><div class="section-heading" data-reveal><div><p class="eyebrow">MY APPROACH</p><h2>From “something’s wrong”<br>to something reproducible.</h2></div><p>Good QA makes a difficult problem easier for the whole team to understand.</p></div><div class="approach-grid">
-        <article data-reveal><span class="process-icon" aria-hidden="true"><span></span></span><h3>Understand the workflow</h3><p>Establish the configuration, expected behavior and states that matter before testing.</p></article>
-        <article data-reveal><span class="process-icon process-repeat" aria-hidden="true"><span></span></span><h3>Control the conditions</h3><p>Use clear test data, repeat the sequence and narrow down what triggers the issue.</p></article>
-        <article data-reveal><span class="process-icon process-evidence" aria-hidden="true"><span></span></span><h3>Follow the evidence</h3><p>Compare the interface with data, logs, telemetry or diagnostic output.</p></article>
-        <article data-reveal><span class="process-icon process-handover" aria-hidden="true"><span></span></span><h3>Make the handover useful</h3><p>Record the steps, actual and expected results, evidence, and remaining questions.</p></article>
-      </div></div></section>
-      <section class="about-section section" id="about"><div class="wrap about-grid"><div class="about-intro"><p class="eyebrow">THE PERSON BEHIND THE TESTS</p><h2>Curious about the failure.<br>Precise about the finding.</h2><p>My work sits where applications, databases, devices and networks meet. I enjoy tracing a confusing symptom into a clear, repeatable scenario.</p><p>I care about the details: what changed between environments, what happens after a restart, and whether a report gives the next person enough information to act.</p><div class="about-principle"><p>A useful defect report lets someone else reproduce what I saw.</p><span>How I approach my work</span></div></div><div class="career-panel" data-reveal><p class="eyebrow">PROFESSIONAL BACKGROUND</p><article><span class="career-tag">EXPERIENCE</span><h3>@@PROFILE_ROLE@@</h3><p class="career-date">@@EXPERIENCE@@ · Full-time</p><p>Hands-on quality assurance for broadcast graphics and Windows applications, spanning functional behavior, integration, database validation and reliability investigations.</p></article><article><span class="career-tag">EDUCATION</span><h3 class="qualification-value">@@QUALIFICATION@@</h3></article><a class="text-link" href="profile.html">View the recruiter brief<span class="plus" aria-hidden="true">+</span></a></div></div>
-      <div class="wrap additional-work"><span class="eyebrow">ALSO PART OF MY WORK</span><p>Remote database access and backups</p><p>Command-editor smoke checks</p><p>Installer and dependency validation</p><p>Developer-facing issue reports</p></div></section>
-      @@CONTACT@@
-    </main>@@FOOTER@@
-    <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title"><div class="dialog-toolbar"><span>MY QA PRACTICE</span><a class="dialog-full-link" href="case-studies.html" data-dialog-full-link>Read full page</a><button data-dialog-close aria-label="Close case study"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-body"></div></dialog>
-    @@DIALOG_TEMPLATES@@
-    <script type="application/ld+json">@@SCHEMA@@</script>
-    </body></html>
+      <div class="group">
+        <h2>About &amp; Contact</h2>
+        <div class="tiles">
+          <a href="#about" data-pic="about">About Me</a>
+          <a href="#profile" data-pic="resume">My Résumé</a>
+          <a href="#contact" data-pic="mail">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="about" data-title="About Me" data-icon="about">
+  <header class="intro"><svg class="ico"><use href="#i-person"/></svg><div><h2>@@NAME@@</h2><p>@@PROFILE_ROLE@@</p></div></header>
+  <p>I like finding out why an issue happens on one machine but disappears on another. I compare settings, trace what changed in the database and check the logs until I can give a developer a repeatable test.</p>
+  <h3>Experience</h3>
+  <p><strong>@@PROFILE_ROLE@@ · Full-time</strong><br>@@EXPERIENCE@@</p>
+  <p>I test desktop software, broadcast graphics, real-time video and connected systems. I write scripts for repetitive checks and investigate crashes and memory growth during extended runs.</p>
+  <h3>Education</h3><p>@@QUALIFICATION@@</p>
+  <div class="commands"><a class="xp-btn" href="#work">Explore my work</a><a class="xp-btn" href="#profile">View résumé</a></div>
+</section>
+@@CASE_STUDIES@@
+<section id="toolkit" data-title="My Toolkit" data-icon="tools">
+  <h2>My Toolkit</h2>
+  <p>Choose a group to see how I use these tools in testing.</p>
+  <div class="tool-list">
+    <a data-pic="database" href="#database-migrations"><span><strong>Data and databases</strong>SQL Server, PostgreSQL, SQLite, MySQL, pgAdmin, MySQL Workbench</span></a>
+    <a data-pic="terminal" href="#automation-scripting"><span><strong>Automation and scripting</strong>AutoIt v3, Batch scripting, PowerShell</span></a>
+    <a data-pic="search" href="#crash-diagnostics"><span><strong>Crash and memory diagnostics</strong>ProcDump, WinDbg, UMDH, GFlags, ANTS Memory Profiler, Windows SDK, ADPlus, Application Verifier</span></a>
+    <a data-pic="graph" href="#memory-reliability"><span><strong>Reliability</strong>Task Manager, Event Viewer, snapshots, application logs, telemetry</span></a>
+    <a data-pic="media" href="#video-streaming"><span><strong>Broadcast and streaming</strong>FFmpeg, ffplay, MediaMTX, AJA, DeckLink, RTSP, RTMP, SRT</span></a>
+    <a data-pic="checklist" href="#release-validation"><span><strong>Test reports</strong>Excel, Word, Markdown, screenshots and screen recordings</span></a>
+  </div>
+</section>
+<section id="approach" data-title="Test Process" data-icon="checklist">
+  <h2>How I investigate an issue</h2>
+  <p>When I spot memory growth in a live video application, I work through four questions.</p>
+  <h3>What does normal look like?</h3><p>I record a baseline while the application is idle. I note the build, configuration, time and memory readings before starting a meeting.</p>
+  <h3>Which action changes the result?</h3><p>I bring guests on air one by one, then take them off in sequence. I allow the same settling time between measurements and repeat the transitions.</p>
+  <h3>Does the evidence agree?</h3><p>I compare application telemetry with Windows memory readings. I use UMDH to compare heap snapshots and ANTS Memory Profiler to inspect managed objects. A rising number alone cannot confirm a leak.</p>
+  <h3>Can someone else repeat it?</h3><p>I share the steps, expected behavior, readings and screenshots with developers. After a fix, I repeat the sequence under the same conditions.</p>
+  <a class="xp-btn" href="#memory-reliability">Read the reliability example</a>
+</section>
+@@PROFILE@@
+@@CONTACT@@
+<section id="bin" data-title="Recycle Bin" data-icon="bin">
+  <p id="bin-empty">The Recycle Bin is empty.</p>
+</section>
+<section id="help" data-title="Help and Support" data-icon="help">
+  <h2>Using this desktop</h2>
+  <p>Open any icon with a single click or tap. Use Start to find your way back at any time.</p>
+  <h3>Explore my work</h3><p><a href="#work">Search QA Expertise</a> for tools and methods. Each result includes a practical example. My <a href="#profile">résumé</a> has a print and PDF option.</p>
+  <h3>Manage windows</h3><p>Drag a title bar to move a window. Double-click it to maximize or restore. Drag the bottom-right corner to resize. Click a window on the taskbar to minimize or restore it.</p>
+  <p>Use Tab and Enter to navigate, Esc to dismiss a menu or close the focused window, and Alt + F3 to search. On small screens, windows fit the display automatically.</p>
+  <h3>Desktop shortcuts</h3><p>All six portfolio sections have their own desktop icons. Closing a window leaves its shortcut in place. Select the desktop clock to browse the calendar.</p>
+  <h3>Display</h3><p>Use Start to show or hide the clock, change the theme or pause animations. Preferences are saved in this browser when storage is available.</p>
+</section>
+@@MISSING@@
+</main>
+@@FOOTER@@
+</body></html>

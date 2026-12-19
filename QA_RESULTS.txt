@@ -1,53 +1,7 @@
 Compiler-module fallback: source/target 17; API compatibility is verified by the GitHub JDK 17 build.
-warning: [options] system modules path not set in conjunction with -source 17
-1 warning
-PASS: Eight expertise records loaded
-PASS: Requested organization website address
-PASS: Website base path normalized
-PASS: Non-HTTPS profile URL rejected
-PASS: Credentials in profile URL rejected
-PASS: Invalid website base rejected
-PASS: HTML escaping
-PASS: JSON script-context escaping
-PASS: Strict template token validation
-PASS: Local links, fragments, IDs and excluded content validated
-PASS: Eight generated cards
-PASS: Eight generated dialogs
-PASS: Eight standalone studies
-PASS: Three Testing Lens tabs
-PASS: Single-line PostgreSQL markup
-PASS: Dark theme and motion defaults
-PASS: Five-second rotation and animated transition retained
-PASS: Published asset matches source: style.css
-PASS: Published asset matches source: experience.css
-PASS: Published asset matches source: site.js
-PASS: Published asset matches source: experience.js
-PASS: Published asset matches source: enhancement.css
-PASS: Published asset matches source: favicon.svg
-PASS: Recruiter brief points to requested URL
-PASS: GitHub Pages static output marker
-PASS: Deterministic page: index
-PASS: Unique canonical URL: index
-PASS: Deterministic page: case-studies
-PASS: Unique canonical URL: case-studies
-PASS: Deterministic page: profile
-PASS: Unique canonical URL: profile
-PASS: Deterministic page: 404
-PASS: Unique canonical URL: 404
-PASS: Sitemap includes the three content pages
-PASS: Sitemap excludes error page and includes recruiter brief
-PASS: Crawler instructions point to correct sitemap
-PASS: Editing profile name safely changes generated page
-PASS: Editing role safely changes recruiter brief
-PASS: Broken local link stops the build
-PASS: Duplicate IDs stop the build
-PASS: Excluded portfolio content stops the build
-Java checks passed: 41
-Generated 8 expertise areas, 4 pages and 6 assets in /workspace/scratch/8cf37634177d/java-portfolio/Priyam_Kumar_Java_Portfolio/docs
-
-Java 2.1 update - local JDK 21, javac --release 17
 PASS: Nine expertise records loaded
-PASS: Requested organization website address
+PASS: Automation is prioritized in the top three expertise areas
+PASS: XP desktop at the main portfolio address
 PASS: Website base path normalized
 PASS: Non-HTTPS profile URL rejected
 PASS: Credentials in profile URL rejected
@@ -57,24 +11,75 @@ PASS: JSON script-context escaping
 PASS: Strict template token validation
 PASS: Local links, fragments, IDs and excluded content validated
 PASS: Nine generated cards
-PASS: Nine generated dialogs
+PASS: Nine window documents
 PASS: Nine standalone studies
 PASS: Three scripting skills recorded
 PASS: Automation card and dialog generated
 PASS: Nine-area count displayed
+PASS: Automation is the second homepage card
+PASS: Automation is the second detailed expertise area
+PASS: Automation is the second recruiter capability
 PASS: Scripting skill present across all content pages: AutoIt v3
 PASS: Scripting skill present across all content pages: Batch scripting
 PASS: Scripting skill present across all content pages: PowerShell
-PASS: Three Testing Lens tabs
-PASS: Single-line PostgreSQL markup
-PASS: Dark theme and motion defaults
-PASS: Five-second rotation and animated transition retained
+PASS: Crash and heap diagnostics remain in one expertise record
+PASS: Long-run heap-delta investigation described accurately
+PASS: Native heap analysis and managed memory profiling are distinguished
+PASS: Diagnostic tool present across all content pages: UMDH
+PASS: Diagnostic tool present across all content pages: GFlags
+PASS: Diagnostic tool present across all content pages: ProcDump
+PASS: Diagnostic tool present across all content pages: WinDbg
+PASS: Diagnostic tool present across all content pages: ANTS Memory Profiler
+PASS: Responsive window and print styles
+PASS: Matched viewport asset versions
+PASS: Phone windows bounded by safe area and taskbar
+PASS: Visual viewport and session restore hooks
+PASS: Bounded Explorer content column
+PASS: Three Testing Lens controls
+PASS: Single-line PostgreSQL
+PASS: Dark XP and motion defaults, theme toggle
+PASS: No forced light mode or automatic Explorer on launch
+PASS: Desktop clock and month controls
+PASS: Widget visibility control
+PASS: Desktop has no sample tests
+PASS: Permanent desktop shortcut for top
+PASS: Permanent desktop shortcut for work
+PASS: Permanent desktop shortcut for profile
+PASS: Permanent desktop shortcut for toolkit
+PASS: Permanent desktop shortcut for approach
+PASS: Permanent desktop shortcut for about
+PASS: Permanent desktop shortcut for contact
+PASS: Permanent desktop shortcut for bin
+PASS: Nine desktop icons including LinkedIn
+PASS: Empty Recycle Bin shows zero objects
+PASS: Closing a window cannot add a Recycle Bin entry
+PASS: Desktop shortcut menu
+PASS: Five-second rotation with transition
+PASS: Desktop window with shortcut: top
+PASS: Desktop window with shortcut: about
+PASS: Desktop window with shortcut: toolkit
+PASS: Desktop window with shortcut: work
+PASS: Desktop window with shortcut: approach
+PASS: Desktop window with shortcut: profile
+PASS: Desktop window with shortcut: contact
+PASS: Desktop window with shortcut: help
+PASS: Desktop window with shortcut: bin
+PASS: Reachable practical example: database-migrations
+PASS: Reachable practical example: automation-scripting
+PASS: Reachable practical example: crash-diagnostics
+PASS: Reachable practical example: live-meeting-workflows
+PASS: Reachable practical example: licensing-notifications
+PASS: Reachable practical example: memory-reliability
+PASS: Reachable practical example: video-streaming
+PASS: Reachable practical example: desktop-regressions
+PASS: Reachable practical example: release-validation
+PASS: Legacy page entry points
+PASS: Email and professional profiles linked
 PASS: Published asset matches source: style.css
-PASS: Published asset matches source: experience.css
 PASS: Published asset matches source: site.js
-PASS: Published asset matches source: experience.js
-PASS: Published asset matches source: enhancement.css
 PASS: Published asset matches source: favicon.svg
+PASS: Published asset matches source: meadow.webp
+PASS: Published asset matches source: computer.webp
 PASS: Recruiter brief points to requested URL
 PASS: GitHub Pages static output marker
 PASS: Deterministic page: index
@@ -85,6 +90,7 @@ PASS: Deterministic page: profile
 PASS: Unique canonical URL: profile
 PASS: Deterministic page: 404
 PASS: Unique canonical URL: 404
+PASS: Nested error pages load the XP site assets
 PASS: Sitemap includes the three content pages
 PASS: Sitemap excludes error page and includes recruiter brief
 PASS: Crawler instructions point to correct sitemap
@@ -93,17 +99,5 @@ PASS: Editing role safely changes recruiter brief
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 47
-Generated 9 expertise areas, 4 pages and 6 assets in docs
-
-Java 2.2 update - local JDK 21, javac --release 17
-PASS: Crash and heap diagnostics remain in one expertise record
-PASS: Long-run heap-delta investigation described accurately
-PASS: Diagnostic tool present across all content pages: UMDH
-PASS: Diagnostic tool present across all content pages: GFlags
-PASS: Diagnostic tool present across all content pages: ProcDump
-PASS: Diagnostic tool present across all content pages: WinDbg
-PASS: Responsive three/two/one column layout contract
-PASS: Updated layout cache version
-Java checks passed: 55
-Generated 9 expertise areas, 4 pages and 6 assets
+Java checks passed: 100
+Generated 9 expertise areas, 4 pages and 5 assets in docs/

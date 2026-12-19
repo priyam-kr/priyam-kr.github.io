@@ -1,1 +1,16 @@
-<body id="top">@@NAV@@<main id="main" class="study-page"><section class="page-intro wrap"><p class="eyebrow">MY QA PRACTICE</p><h1>Expertise, in depth.</h1><p>My approach, tools and practical experience across the software testing lifecycle.</p><a class="btn btn-ink" href="index.html#work">Browse expertise</a></section><div class="wrap study-layout"><nav class="study-index" aria-label="Expertise index"><p class="eyebrow">EXPLORE THE DISCIPLINES</p>@@STUDY_INDEX@@</nav><div>@@FULL_STUDIES@@</div></div>@@CONTACT@@</main>@@FOOTER@@</body></html>
+<section id="work" data-title="QA Expertise" data-icon="expertise">
+  <h2>QA Expertise</h2>
+  <form id="finder" role="search">
+    <label for="query">Search my work</label>
+    <input type="search" id="query" placeholder="Try ANTS, AutoIt or PostgreSQL" autocomplete="off">
+    <select id="category" aria-label="Filter expertise">
+      <option value="">All areas</option><option value="data">Data</option><option value="systems">Systems &amp; media</option>
+      <option value="diagnostics">Diagnostics</option><option value="product">Product QA</option>
+    </select>
+    <button class="xp-btn" type="reset">Clear</button>
+  </form>
+  <h3 id="results" aria-live="polite">@@CASE_COUNT@@ practice areas</h3>
+  <div class="cases">@@CARDS@@</div>
+  <p id="empty" hidden>No matching area. Try a different tool or clear your search.</p>
+</section>
+@@FULL_STUDIES@@

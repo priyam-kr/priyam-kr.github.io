@@ -23,7 +23,7 @@ public final class PortfolioTests {
         PortfolioBuilder builder=new PortfolioBuilder(content);
         check(content.cases().size()==9,"Nine expertise records loaded");
         check(content.cases().subList(0,3).stream().map(Content.Expertise::id).toList().equals(List.of("database-migrations","automation-scripting","crash-diagnostics")),"Automation is prioritized in the top three expertise areas");
-        check(content.profile().siteUrl().equals("https://priyam-kr.github.io/"),"Requested organization website address");
+        check(content.profile().siteUrl().equals("https://priyam-kr.github.io/"),"XP desktop at the main portfolio address");
         check(Content.siteUrl("https://example.com/portfolio").equals("https://example.com/portfolio/"),"Website base path normalized");
         rejects(()->Content.https("javascript:alert(1)"),"Non-HTTPS profile URL rejected");
         rejects(()->Content.https("https://user:password@example.com/"),"Credentials in profile URL rejected");
@@ -36,11 +36,11 @@ public final class PortfolioTests {
             builder.build(output); check(true,"Local links, fragments, IDs and excluded content validated");
             String home=Files.readString(output.resolve("index.html"));
             check(count(home,"class=\"case-card\" data-category=")==9,"Nine generated cards");
-            check(count(home,"<template id=\"case-template-")==9,"Nine generated dialogs");
+            check(count(home,"class=\"full-study\" id=")==9,"Nine window documents");
             check(count(Files.readString(output.resolve("case-studies.html")),"class=\"full-study\" id=")==9,"Nine standalone studies");
             var automation=content.cases().stream().filter(c->c.id().equals("automation-scripting")).findFirst().orElseThrow();
             check(automation.tools().equals(List.of("AutoIt v3","Batch scripting","PowerShell")),"Three scripting skills recorded");
-            check(home.contains("data-case=\"automation-scripting\"")&&home.contains("case-template-automation-scripting"),"Automation card and dialog generated");
+            check(home.contains("data-case=\"automation-scripting\"")&&home.contains("id=\"automation-scripting\""),"Automation card and dialog generated");
             check(home.contains("9 practice areas"),"Nine-area count displayed");
             check(home.indexOf("data-case=\"database-migrations\"")<home.indexOf("data-case=\"automation-scripting\"")&&home.indexOf("data-case=\"automation-scripting\"")<home.indexOf("data-case=\"crash-diagnostics\""),"Automation is the second homepage card");
             String orderedStudies=Files.readString(output.resolve("case-studies.html"));
@@ -55,14 +55,36 @@ public final class PortfolioTests {
             check(diagnostics.evidence().contains("heap snapshots")&&diagnostics.evidence().contains("allocation deltas")&&diagnostics.evidence().contains("suspected memory leaks"),"Long-run heap-delta investigation described accurately");
             check(diagnostics.contributions().stream().anyMatch(s->s.contains("ANTS Memory Profiler")&&s.contains("managed .NET memory"))&&diagnostics.scope().contains("UMDH compares outstanding user-mode heap allocations"),"Native heap analysis and managed memory profiling are distinguished");
             for(String tool:List.of("UMDH","GFlags","ProcDump","WinDbg","ANTS Memory Profiler")) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Diagnostic tool present across all content pages: "+tool);
-            String layout=Files.readString(output.resolve("assets/enhancement.css"));
-            check(layout.contains("flex-wrap: wrap")&&layout.contains("calc((100% - 48px) / 3)")&&layout.contains("calc((100% - 24px) / 2)")&&layout.contains("flex-basis: 100%"),"Responsive three/two/one column layout contract");
-            check(home.contains("assets/enhancement.css?v=2.2"),"Updated layout cache version");
-            check(home.contains("data-signal-tab=\"data\"")&&home.contains("data-signal-tab=\"media\"")&&home.contains("data-signal-tab=\"diagnostics\""),"Three Testing Lens tabs");
-            check(home.contains("<span class=\"db-name\">PostgreSQL</span>"),"Single-line PostgreSQL markup");
-            check(home.contains("data-theme=\"dark\"")&&home.contains("Motion on"),"Dark theme and motion defaults");
+            String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
-            check(js.contains("const signalDelay = 5000")&&js.contains("duration: 420"),"Five-second rotation and animated transition retained");
+            check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
+            check(home.contains("assets/style.css?v=xp5") && home.contains("assets/site.js?v=xp5"),"Matched viewport asset versions");
+            check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
+            check(js.contains("window.visualViewport") && js.contains("pageshow") && js.contains("orientationchange"),"Visual viewport and session restore hooks");
+            check(!js.contains("display=\"contents\"") && layout.contains(".xp #top{display:flex"),"Bounded Explorer content column");
+            check(home.contains("data-signal-tab=\"data\"")&&home.contains("data-signal-tab=\"media\"")&&home.contains("data-signal-tab=\"diagnostics\""),"Three Testing Lens controls");
+            check(home.contains("<span class=\"db-name\">PostgreSQL</span>")&&layout.contains(".db-name{white-space:nowrap}"),"Single-line PostgreSQL");
+            check(home.contains("data-theme=\"dark\"")&&home.contains("data-motion=\"on\"")&&js.contains("setTheme("),"Dark XP and motion defaults, theme toggle");
+            check(js.contains("setTheme(read(\"desktop-theme\")!==\"luna\")") && !js.contains("openView(\"top\",true,false)"),"No forced light mode or automatic Explorer on launch");
+            check(home.contains("id=\"timepiece\"") && home.contains("Previous month") && home.contains("Next month"),"Desktop clock and month controls");
+            check(home.contains("aria-controls=\"gadgets\"") && js.contains("function setGadgets("),"Widget visibility control");
+            check(!home.contains("QA Lab") && !home.contains("data-sample") && !js.contains("runSample") && !layout.contains("#lab{"),"Desktop has no sample tests");
+            String desktop=home.substring(home.indexOf("<nav id=\"shortcuts\""),home.indexOf("</nav>"));
+            for(String id:List.of("top","work","profile","toolkit","approach","about","contact","bin"))
+                check(count(desktop,"href=\"#"+id+"\"")==1,"Permanent desktop shortcut for "+id);
+            check(count(desktop,"<a ")==9 && desktop.contains(content.profile().linkedin()),"Nine desktop icons including LinkedIn");
+            check(home.contains("The Recycle Bin is empty.</p>") && !home.contains("id=\"closed\"") && js.contains("\"0 objects\""),"Empty Recycle Bin shows zero objects");
+            check(!js.contains("updateBin") && !js.contains("closed.add") && !js.contains("recover\""),"Closing a window cannot add a Recycle Bin entry");
+            check(js.contains("contextmenu") && js.contains("function desktopMenu("),"Desktop shortcut menu");
+            check(js.contains("signalDelay = 5000")&&js.contains("duration: 420"),"Five-second rotation with transition");
+            for(String view:List.of("top","about","toolkit","work","approach","profile","contact","help","bin")) {
+                check(home.contains("id=\""+view+"\" data-title=")&&home.contains("href=\"#"+view+"\""),"Desktop window with shortcut: "+view);
+            }
+            for(var c:content.cases()){
+                check(home.contains("href=\"#"+c.id()+"\"") && home.contains(Templates.html(c.evidence())),"Reachable practical example: "+c.id());
+            }
+            check(home.contains("data-initial=\"desktop\"")&&recruiter.contains("data-initial=\"profile\"")&&detailPage.contains("data-initial=\"work\""),"Legacy page entry points");
+            check(home.contains("mailto:"+content.profile().email())&&home.contains(content.profile().github())&&home.contains(content.profile().linkedin()),"Email and professional profiles linked");
             for(String asset:PortfolioBuilder.ASSETS) check(Arrays.equals(Files.readAllBytes(output.resolve("assets").resolve(asset)),Resources.bytes("assets/"+asset)),"Published asset matches source: "+asset);
             check(Files.readString(output.resolve("profile.html")).contains(content.profile().siteUrl()),"Recruiter brief points to requested URL");
             check(Files.isRegularFile(output.resolve(".nojekyll")),"GitHub Pages static output marker");
@@ -71,6 +93,7 @@ public final class PortfolioTests {
                 check(generated.equals(builder.page(page)),"Deterministic page: "+page);
                 check(generated.contains("<link rel=\"canonical\" href=\""+builder.pageUrl(page)+"\">"),"Unique canonical URL: "+page);
             }
+            check(Files.readString(output.resolve("404.html")).contains("<base href=\""+content.profile().siteUrl()+"\">"),"Nested error pages load the XP site assets");
             var factory=DocumentBuilderFactory.newInstance();
             factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
             var sitemap=factory.newDocumentBuilder().parse(output.resolve("sitemap.xml").toFile());

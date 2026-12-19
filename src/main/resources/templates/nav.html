@@ -1,11 +1,40 @@
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
-  <div class="nav-wrap wrap">
-    <a class="wordmark" href="@@HOME_LINK@@" aria-label="@@NAME@@, home"><span class="monogram" aria-hidden="true">p<span>.</span></span><span>@@NAME@@<small>QA ENGINEER</small></span></a>
-    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="@@NAV_PREFIX@@#work">Expertise</a><a href="@@NAV_PREFIX@@#expertise">Toolkit</a><a href="@@NAV_PREFIX@@#approach">Approach</a><a href="@@NAV_PREFIX@@#about">About</a><a class="nav-contact" href="@@NAV_PREFIX@@#contact">Let’s connect</a>
-    </nav>
-    <div class="header-actions"><button class="header-motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/><path d="M3 3h3m12 0h3M3 21h3m12 0h3"/></svg><span data-motion-label data-motion-short>Motion on</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme"><svg class="icon sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3 9 9 0 1 0 20.7 13.2Z"/></svg><span data-theme-label>Light</span></button></div>
+<div id="surface">
+<a class="signature" href="#top" aria-label="Open @@NAME@@’s portfolio">
+  <svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>
+  <span><strong>@@NAME@@</strong><span class="job">@@PROFILE_ROLE@@</span>
+    <span class="enter" data-pic="go">Open My Portfolio</span>
+  </span>
+</a>
+<nav id="shortcuts" aria-label="Desktop shortcuts">
+  <a href="#top" data-pic="pc">My Portfolio</a>
+  <a href="#work" data-pic="expertise">QA Expertise</a>
+  <a href="#profile" data-pic="resume">My Résumé</a>
+  <a href="#toolkit" data-pic="tools">My Toolkit</a>
+  <a href="#approach" data-pic="checklist">Test Process</a>
+  <a href="#about" data-pic="about">About Me</a>
+  <a href="#contact" data-pic="mail">Contact Me</a>
+  <a href="@@LINKEDIN@@" data-pic="linkedin" class="shortcut" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="#bin" data-pic="bin">Recycle Bin</a>
+</nav>
+<button id="display" data-action="theme" data-pic="sun" title="Switch to light mode">Light mode</button>
+<aside id="gadgets" aria-label="Desktop clock">
+  <button id="timepiece" data-action="clock" aria-controls="calendar" aria-expanded="false" title="Open calendar">
+    <span class="dial" aria-hidden="true">
+      <span class="face"><b>12</b><b>3</b><b>6</b><b>9</b></span>
+      <i id="hour"></i><i id="minute"></i><i id="second"></i>
+    </span>
+    <span class="readout"><strong id="digital"></strong><span id="weekday"></span><span id="today"></span></span>
+  </button>
+</aside>
+</div>
+<template id="chrome">
+  <div class="bar">
+    <div class="caption"></div>
+    <button data-action="min" title="Minimize" aria-label="Minimize"></button>
+    <button data-action="max" title="Maximize" aria-label="Maximize"></button>
+    <button data-action="close" title="Close" aria-label="Close"></button>
   </div>
-</header>
+</template>
+<template id="statusbar">
+  <div class="status"><span></span><span data-pic="desktop">My Computer</span><div class="grip" aria-hidden="true"></div></div>
+</template>

@@ -1,0 +1,120 @@
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+<defs>
+  <linearGradient id="gold" x2=".55" y2="1"><stop stop-color="#fff9c8"/><stop offset=".24" stop-color="#ffec96"/><stop offset=".7" stop-color="#ffcb47"/><stop offset="1" stop-color="#e78a12"/></linearGradient>
+  <linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#b2f8ff"/><stop offset=".35" stop-color="#54adff"/><stop offset=".7" stop-color="#1662da"/><stop offset="1" stop-color="#0b2e94"/></linearGradient>
+  <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".42" stop-color="#c7ecff"/><stop offset="1" stop-color="#65aaee"/></linearGradient>
+  <linearGradient id="silver" x2=".7" y2=".9"><stop stop-color="white"/><stop offset=".38" stop-color="#dce6f2"/><stop offset=".71" stop-color="#94aaca"/><stop offset=".84" stop-color="#e8eff6"/><stop offset="1" stop-color="#62738d"/></linearGradient>
+  <linearGradient id="paper" x2="1" y2=".8"><stop stop-color="white"/><stop offset=".65" stop-color="#f0f7ff"/><stop offset="1" stop-color="#a6c5e8"/></linearGradient>
+  <linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ffd273"/><stop offset=".4" stop-color="#ff6129"/><stop offset=".8" stop-color="#d72a0a"/><stop offset="1" stop-color="#8e1101"/></linearGradient>
+  <radialGradient id="green" cx=".37" cy=".25" r=".8"><stop stop-color="#d6ff9c"/><stop offset=".35" stop-color="#83d850"/><stop offset=".81" stop-color="#35a22f"/><stop offset="1" stop-color="#08700b"/></radialGradient>
+  <g id="folder-body" stroke-linejoin="round">
+    <path d="M5 51 3 13Q3 10 6 10L23 8l6 5 23-2q4 0 4 4v33l-50 6z" fill="url(#gold)" stroke="#ad6912" stroke-width="1.6"/>
+    <path d="m6 15 21-2M7 19l46-5" stroke="#fff4c8" stroke-width="2"/>
+    <path d="m8 22 47-5-2 26L8 49Z" fill="url(#paper)" stroke="#ad955b"/>
+    <path d="m6 53 4-25q1-3 4-3l45-5q3 0 2 4l-5 24q-1 3-4 3L9 56Q6 56 6 53Z" fill="url(#gold)" stroke="#b87a0f" stroke-width="1.6"/>
+    <path d="m8 51 4-22q0-2 3-2l44-5" stroke="#fffbd8" stroke-width="2" fill="none"/>
+  </g>
+  <g id="lens-art" transform="rotate(-5 32 32)">
+    <path d="m35 36 19 21" stroke="#142866" stroke-width="12" stroke-linecap="round"/>
+    <path d="m35 36 18 20" stroke="url(#blue)" stroke-width="9" stroke-linecap="round"/>
+    <path d="m38 38 15 16" stroke="#82b9f0" stroke-width="2"/>
+    <circle cx="24" cy="23" r="21" fill="url(#silver)" stroke="#41507a" stroke-width="2"/>
+    <circle cx="24" cy="23" r="16.5" fill="url(#glass)" stroke="#435687" stroke-width="2"/>
+    <path d="M11 26Q11 8 29 11" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="face">
+    <path d="M7 52Q10 31 32 32T57 52Q31 69 7 52" fill="url(#blue)" stroke="#143386" stroke-width="2"/>
+    <ellipse cx="32" cy="21" rx="15" ry="18" fill="url(#gold)" stroke="#ac590e" stroke-width="1.6"/>
+    <path d="M20 17q2-10 12-11" stroke="#fffbc3" stroke-width="3.5" fill="none"/>
+  </g>
+  <g id="page-art">
+    <path d="M10 2h31l13 13v46H10z" fill="url(#paper)" stroke="#485d8a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M41 2v14h13" fill="url(#silver)" stroke="#7483aa" stroke-width="1.6"/>
+    <path d="M14 5v52" stroke="white" stroke-width="3"/>
+  </g>
+  <g id="monitor">
+    <path d="M24 43h16l2 9 9 2v5H12v-5l10-2z" fill="url(#silver)" stroke="#425171" stroke-width="2"/>
+    <rect x="2" y="5" width="60" height="42" rx="5" fill="url(#silver)" stroke="#4b5a7e" stroke-width="2"/>
+    <rect x="7" y="10" width="50" height="30" rx="2" fill="url(#blue)" stroke="#294875" stroke-width="2"/>
+    <path d="M8 30Q22 18 56 33v6H8" fill="url(#green)"/>
+    <path d="M49 44h6" stroke="#48bf16" stroke-width="2"/>
+  </g>
+  <g id="arrow">
+    <circle cx="32" cy="32" r="29" fill="url(#green)" stroke="#54824a" stroke-width="1.5"/>
+    <path d="M10 21Q24-5 50 14" stroke="white" stroke-opacity=".65" stroke-width="3" fill="none"/>
+    <path d="m13 32 18-18v12h18v12H31v12z" fill="white"/>
+  </g>
+</defs>
+<symbol id="i-folder" viewBox="0 0 64 64"><use href="#folder-body"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><use href="#lens-art"/></symbol>
+<symbol id="i-person" viewBox="0 0 64 64"><use href="#face"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 64 64"><use href="#monitor"/></symbol>
+<symbol id="i-expertise" viewBox="0 0 64 64"><use href="#folder-body"/><use href="#lens-art" transform="translate(24 22) scale(.65)"/></symbol>
+<symbol id="i-about" viewBox="0 0 64 64"><use href="#folder-body"/><use href="#face" transform="translate(22 17) scale(.74)"/></symbol>
+<symbol id="i-tools" viewBox="0 0 64 64">
+  <use href="#folder-body"/>
+  <path d="M17 28 9 19l2-3 10 6 25 25-4 4Z" fill="url(#silver)" stroke="#3e475f" stroke-width="1.5"/>
+  <path d="m34 44 8-8 17 17q4 4-1 8t-9-1z" fill="url(#red)" stroke="#891300" stroke-width="2"/>
+  <path d="M40 31Q37 17 51 16l-3 8 4 4 9-4q1 13-13 14L27 60q-5 4-9-1-2-4 1-7z" fill="url(#silver)" stroke="#424c6c" stroke-width="1.8"/>
+  <circle cx="23" cy="55" r="2.5" fill="#545a6b"/>
+</symbol>
+<symbol id="i-resume" viewBox="0 0 64 64">
+  <g transform="rotate(5 32 32)"><use href="#page-art"/><use href="#face" transform="translate(14 11) scale(.36)"/>
+  <path d="M38 24h11m-11 6h11M16 37h33M16 43h33M16 49h29" stroke="#3965a6" stroke-width="2.4"/>
+  <path d="M15 55h21" stroke="#8d9cbe" stroke-width="2"/></g>
+</symbol>
+<symbol id="i-checklist" viewBox="0 0 64 64">
+  <g transform="rotate(-6 32 32)"><rect x="10" y="7" width="45" height="54" rx="4" fill="url(#gold)" stroke="#9c5a18" stroke-width="2"/>
+    <rect x="14" y="12" width="37" height="45" fill="url(#paper)" stroke="#a48f79"/>
+    <path d="M21 9h6a6 6 0 0 1 12 0h6v7H21z" fill="url(#silver)" stroke="#48577c" stroke-width="1.5"/>
+    <circle cx="33" cy="8" r="2" fill="#627998"/>
+    <path d="m18 25 4 4 7-9m-11 16 4 4 7-9m-11 16 4 4 7-9" stroke="#159232" stroke-width="3.5" fill="none"/>
+    <path d="M32 26h15M32 37h15M32 48h15" stroke="#315997" stroke-width="2.5"/>
+  </g>
+</symbol>
+<symbol id="i-mail" viewBox="0 0 64 64">
+  <path d="M3 25 32 4l29 21v30H3Z" fill="#e89d23" stroke="#9f5d0a" stroke-width="2"/>
+  <path d="M12 9h40v37H12Z" fill="url(#paper)" stroke="#436295" stroke-width="1.4"/>
+  <path d="M19 17h25M19 23h25M19 29h20" stroke="#6d8bba" stroke-width="2.4"/>
+  <path d="m3 24 29 18 29-18v30H3Z" fill="url(#gold)" stroke="#a76509" stroke-width="1.6"/>
+  <path d="M3 54 26 37q6-4 12 0l23 17z" fill="url(#gold)" stroke="#b37318" stroke-width="1.5"/>
+  <path d="m9 52 19-14q4-2 8 0l19 14" stroke="#fff9db" stroke-width="2" fill="none"/>
+</symbol>
+<symbol id="i-linkedin" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="url(#blue)" stroke="#00427a" stroke-width="2"/>
+  <path d="M9 18q0-9 9-9h30" stroke="#cdeaff" stroke-width="2" fill="none"/>
+  <circle cx="18" cy="19" r="4.7" fill="white"/><path d="M14 27h8v24h-8zm14 0h8v3c6-7 18-6 18 7v14h-8V39c0-10-10-8-10 0v12h-8z" fill="white"/>
+</symbol>
+<symbol id="i-github" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#202530"/><path d="M14 26 15 12l11 6h12l11-6 1 14c6 13-5 18-13 19l2 5v11H25v-7q-12 0-14-10 4-1 7 5l7 1 2-5c-13-2-18-9-13-19" fill="white"/>
+</symbol>
+<symbol id="i-bin" viewBox="0 0 64 64">
+  <path d="M7 12h50l-8 45q-15 8-34 0Z" fill="url(#silver)" stroke="#566882" stroke-width="1.7"/>
+  <path d="m12 17 7 37m3-35 3 36m25-39-6 39" stroke="#fff" stroke-opacity=".68" stroke-width="4"/>
+  <ellipse cx="32" cy="12" rx="25" ry="8" fill="#8e9bbb" stroke="#e6f5ff" stroke-width="4"/>
+  <path d="m22 33 6-10h7l4 7 3-1-3 8-9-2 4-2-5-8m12 12 4 7-4 6h-8v3l-6-6 6-6v4h10m-17 5h-5l-4-7 4-7-3-1 8-2 3 7-3-1-5 9" fill="#059849"/>
+</symbol>
+<symbol id="i-flag" viewBox="0 0 64 64">
+  <g transform="skewX(-12) translate(8 0)" stroke="#0003">
+    <path d="M3 8Q17 1 30 8v22Q17 23 3 30Z" fill="url(#red)"/>
+    <path d="M33 9q14 7 27 0v22q-13 7-27 0Z" fill="url(#green)"/>
+    <path d="M3 33q14-7 27 0v22q-13-7-27 0Z" fill="url(#blue)"/>
+    <path d="M33 34q14 7 27 0v22q-13 7-27 0Z" fill="url(#gold)"/>
+  </g>
+</symbol>
+<symbol id="i-back" viewBox="0 0 64 64"><use href="#arrow"/></symbol>
+<symbol id="i-forward" viewBox="0 0 64 64"><use href="#arrow" transform="rotate(180 32 32)"/></symbol>
+<symbol id="i-go" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="10" fill="url(#green)"/><path d="M12 27h21V15l18 17-18 17V37H12Z" fill="white"/></symbol>
+<symbol id="i-up" viewBox="0 0 64 64"><use href="#folder-body"/><path d="M22 36V21H11l18-18 18 18H36v15z" fill="url(#green)" stroke="#287c12" stroke-width="2"/></symbol>
+<symbol id="i-views" viewBox="0 0 64 64"><rect x="3" y="7" width="58" height="50" rx="4" fill="white" stroke="#2764be" stroke-width="3"/><path d="M4 13h56" stroke="url(#blue)" stroke-width="10"/><path d="M10 29h10m6 0h10m6 0h10M10 44h10m6 0h10m6 0h10" stroke="#69a4d7" stroke-width="10"/></symbol>
+<symbol id="i-printer" viewBox="0 0 64 64"><path d="M14 2h36v29H14z" fill="url(#paper)" stroke="#364666" stroke-width="2"/><rect x="3" y="19" width="58" height="30" rx="6" fill="url(#silver)" stroke="#374467" stroke-width="2"/><path d="M11 38h42" stroke="#152448" stroke-width="6"/><path d="M15 38h34l4 22H11z" fill="url(#paper)" stroke="#405371" stroke-width="2"/><path d="M18 46h26M17 52h27" stroke="#4474aa" stroke-width="3"/><circle cx="52" cy="27" r="4" fill="green"/></symbol>
+<symbol id="i-database" viewBox="0 0 64 64"><path d="M8 13v38c0 14 48 14 48 0V13Z" fill="url(#blue)" stroke="#0f4892" stroke-width="2"/><ellipse cx="32" cy="13" rx="24" ry="10" fill="url(#glass)" stroke="#19579a" stroke-width="2"/><path d="M9 26c0 13 46 13 46 0M9 39c0 13 46 13 46 0" stroke="white" stroke-width="3" fill="none"/></symbol>
+<symbol id="i-media" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#blue)" stroke="#143071" stroke-width="2"/><path d="M24 14 51 32 24 50Z" fill="#ffeb83"/></symbol>
+<symbol id="i-network" viewBox="0 0 64 64"><use href="#monitor" transform="translate(1 21) scale(.72)"/><use href="#monitor" transform="translate(18) scale(.72)"/></symbol>
+<symbol id="i-graph" viewBox="0 0 64 64"><use href="#monitor"/><path d="M8 11h48v28H8" fill="#002e1e"/><path d="M8 28h9l5-9 6 14 7-20 5 15h15" fill="none" stroke="#58ff54" stroke-width="3"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 64 64"><rect x="2" y="6" width="60" height="52" rx="4" fill="#131929" stroke="#527bc4" stroke-width="3"/><path d="M3 12h57" stroke="url(#blue)" stroke-width="10"/><path d="m11 26 11 9-11 9m14-1h18" fill="none" stroke="white" stroke-width="4"/></symbol>
+<symbol id="i-volume" viewBox="0 0 64 64"><path d="M4 24h12L37 6v51L16 40H4Z" stroke="#473b2d" stroke-width="3" fill="url(#gold)"/><path d="M43 19q15 12 0 25M51 10q21 21 0 42" fill="none" stroke="#f2fbff" stroke-width="4"/></symbol>
+<symbol id="i-help" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="url(#blue)"/><path d="M19 24C19 5 52 12 42 27Q32 34 32 40m0 5v7" fill="none" stroke="white" stroke-width="7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 64 64"><path d="M39 4Q10 33 56 46A29 29 0 1 1 39 4" fill="url(#gold)" stroke="#92632b" stroke-width="2"/></symbol>
+<symbol id="i-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="url(#gold)"/><path d="M32 1v8m0 46v8M1 32h8m46 0h8M9 9l6 6m34 34 6 6M9 55l6-6m34-34 6-6" stroke="#ffcf30" stroke-width="5"/></symbol>
+</svg>

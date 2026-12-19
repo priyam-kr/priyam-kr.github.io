@@ -1,1 +1,46 @@
-<footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 @@NAME@@<span>Quality, in the details.</span></p><div><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span data-motion-label>Pause motion</span></button><a href="profile.html">Recruiter brief</a><a href="#top" data-top>Back to top</a></div></div></footer><div class="qa-cursor" aria-hidden="true"><span class="cursor-crosshair"></span><span data-cursor-label>INSPECT</span></div><div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<nav id="start-menu" class="popup" aria-label="Start menu" hidden>
+  <div class="user"><span data-pic="person"></span>@@NAME@@</div>
+  <div class="start-grid">
+    <div>
+      <a href="#top" data-pic="pc">My Portfolio</a>
+      <a href="#work" data-pic="expertise">QA Expertise</a>
+      <a href="#toolkit" data-pic="tools">My Toolkit</a>
+      <a href="#approach" data-pic="checklist">Test Process</a>
+      <hr>
+      <a href="#profile" data-pic="resume">My Résumé</a>
+      <a href="#contact" data-pic="mail">Contact Me</a>
+    </div>
+    <div>
+      <a href="#about" data-pic="about">About Me</a>
+      <a href="@@LINKEDIN@@" target="_blank" rel="noopener" data-pic="linkedin">LinkedIn</a>
+      <a href="@@GITHUB@@" target="_blank" rel="noopener" data-pic="github">GitHub</a>
+      <hr>
+      <button data-action="search" data-pic="search">Search</button>
+      <button data-action="theme" data-pic="sun">Light mode</button>
+      <button data-action="gadgets" data-pic="graph" aria-controls="gadgets">Hide clock</button>
+      <button data-action="motion" data-pic="media">Pause motion</button>
+      <a href="#help" data-pic="help">Help and Support</a>
+    </div>
+  </div>
+  <div class="start-foot"><button data-action="show" data-pic="desktop">Show Desktop</button></div>
+</nav>
+<footer id="taskbar">
+  <button id="start" data-action="start" data-pic="flag" aria-controls="start-menu" aria-expanded="false">start</button>
+  <div class="quick">
+    <button data-action="show" data-pic="desktop" aria-label="Show Desktop" title="Show Desktop"></button>
+    <button data-pic="search" data-action="search" title="Search QA expertise" aria-label="Search QA expertise"></button>
+  </div>
+  <div id="tasks" aria-label="Running applications"></div>
+  <div id="tray">
+    <button data-action="sound" aria-label="Turn sound on" title="Turn sound on" data-pic="volume"></button>
+    <a href="#contact" data-pic="network" aria-label="Contact me" title="Contact me"></a>
+    <button id="clock" data-action="clock" aria-controls="calendar" aria-expanded="false"></button>
+  </div>
+</footer>
+<section id="calendar" class="popup" aria-label="Calendar" hidden>
+  <header><button data-action="previous" aria-label="Previous month">‹</button><strong aria-live="polite"></strong><button data-action="next" aria-label="Next month">›</button></header>
+  <div class="dates"></div><button data-action="today">Today</button>
+</section>
+<div id="menu" class="popup" hidden></div>
+<div id="notice" role="status"></div>
+<div id="pointer" aria-hidden="true"><svg width="24" height="29" viewBox="0 0 24 29"><path d="M1 1.5V23l6-6 4.6 10 4-2-4.6-10H20Z" fill="#fff" stroke="#10151e" stroke-width="1.65" stroke-linejoin="round"/><path d="M11 14l4 4 7-8" fill="none" stroke="#2cba36" stroke-width="3"/></svg></div>
