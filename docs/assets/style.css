@@ -188,11 +188,10 @@ h1,.document h2{color:var(--navy);font:bold clamp(34px,4.5cqw,50px)/1.08 "Trebuc
 .user,.start-foot{background:linear-gradient(#1763ce,#489af4);color:white;display:flex;align-items:center;padding:8px 10px;gap:10px}
 .user{font-weight:bold;font-size:19px;text-shadow:1px 1px 2px #153361;border-bottom:2px solid #ffa036}
 .start-photo{
- position:relative;flex:none;width:46px;height:46px;overflow:hidden;background:#c6cbd5;
+ flex:none;width:46px;height:46px;overflow:hidden;background:#c6cbd5;
  border:2px solid white;box-shadow:1px 1px 3px #164776;border-radius:5px
 }
-/* Frame the face inside the circular portrait while keeping the XP tile square. */
-.start-photo img{position:absolute;width:220%;height:auto;left:-60%;top:-30%}
+.start-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .start-foot{justify-content:flex-end;--size:26px;background:linear-gradient(#4594ef,#1b67d3)}
 .start-foot button:hover{text-decoration:underline}
 .start-grid{display:grid;grid-template-columns:1fr 1fr}
