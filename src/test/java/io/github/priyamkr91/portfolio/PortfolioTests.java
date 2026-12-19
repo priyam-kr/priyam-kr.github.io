@@ -58,7 +58,7 @@ public final class PortfolioTests {
             String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
             check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
-            check(home.contains("assets/style.css?v=xp5") && home.contains("assets/site.js?v=xp5"),"Matched viewport asset versions");
+            check(home.contains("assets/style.css?v=xp6") && home.contains("assets/site.js?v=xp6"),"Matched viewport asset versions");
             check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
             check(js.contains("window.visualViewport") && js.contains("pageshow") && js.contains("orientationchange"),"Visual viewport and session restore hooks");
             check(!js.contains("display=\"contents\"") && layout.contains(".xp #top{display:flex"),"Bounded Explorer content column");
@@ -75,8 +75,12 @@ public final class PortfolioTests {
             check(count(desktop,"<a ")==9 && desktop.contains(content.profile().linkedin()),"Nine desktop icons including LinkedIn");
             check(home.contains("The Recycle Bin is empty.</p>") && !home.contains("id=\"closed\"") && js.contains("\"0 objects\""),"Empty Recycle Bin shows zero objects");
             check(!js.contains("updateBin") && !js.contains("closed.add") && !js.contains("recover\""),"Closing a window cannot add a Recycle Bin entry");
+            check(home.contains("id=\"scenery\" aria-hidden=\"true\"") && layout.contains("@keyframes twinkle") && layout.contains("@keyframes cross-sky"),"Decorative day and night motion");
+            check(js.contains("enterWindow(w,restoring,source)") && js.contains("leaveWindow(w,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
+            check(js.contains("prefers-reduced-motion") && js.contains("transitions.keys()") && layout.contains("[data-motion=off] *::before"),"Motion toggle covers scripts and decorative effects");
+            check(js.contains("trail check") && js.contains("tap-ring") && layout.contains("@keyframes icon-spring"),"Cursor, touch and icon feedback");
             check(js.contains("contextmenu") && js.contains("function desktopMenu("),"Desktop shortcut menu");
-            check(js.contains("signalDelay = 5000")&&js.contains("duration: 420"),"Five-second rotation with transition");
+            check(js.contains("signalDelay = 5000")&&js.contains("}],420)"),"Five-second rotation with transition");
             for(String view:List.of("top","about","toolkit","work","approach","profile","contact","help","bin")) {
                 check(home.contains("id=\""+view+"\" data-title=")&&home.contains("href=\"#"+view+"\""),"Desktop window with shortcut: "+view);
             }

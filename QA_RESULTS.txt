@@ -53,6 +53,10 @@ PASS: Permanent desktop shortcut for bin
 PASS: Nine desktop icons including LinkedIn
 PASS: Empty Recycle Bin shows zero objects
 PASS: Closing a window cannot add a Recycle Bin entry
+PASS: Decorative day and night motion
+PASS: Window movement and taskbar transitions
+PASS: Motion toggle covers scripts and decorative effects
+PASS: Cursor, touch and icon feedback
 PASS: Desktop shortcut menu
 PASS: Five-second rotation with transition
 PASS: Desktop window with shortcut: top
@@ -99,5 +103,5 @@ PASS: Editing role safely changes recruiter brief
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 100
+Java checks passed: 104
 Generated 9 expertise areas, 4 pages and 5 assets in docs/

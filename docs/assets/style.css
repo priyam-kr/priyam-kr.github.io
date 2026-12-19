@@ -199,7 +199,6 @@ hr{border:none;border-top:1px solid var(--stripe);margin:4px 7px}
 #pointer svg path+path{opacity:0}
 #pointer.over svg path+path{opacity:1}
 #pointer.over svg{transform:scale(1.12);transform-origin:0 0}
-.trail{z-index:9999;background:#67fb95;box-shadow:0 0 1px 1px #16416e99;border-radius:50%;width:6px;height:6px}
 [data-motion=off] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @container (min-width:1050px){
  .home{padding-inline:6%}.welcome{padding:32px 0}.tiles{padding-block:14px 22px}
@@ -474,3 +473,133 @@ html:not(.xp) #surface,.busy :is(.signature,#gadgets){display:none}
  #timepiece .readout strong{font-size:18px}
  #surface #shortcuts a{--size:33px;padding:3px 0}
 }
+
+/* Day and night over the meadow. Everything here sits behind the desktop. */
+#scenery{display:none;position:absolute;inset:0 0 var(--bar);overflow:hidden;pointer-events:none;contain:strict}
+@media screen{
+ .xp[data-motion=on] #scenery{display:block}
+}
+#scenery i{position:absolute}
+.star,.meteor,.firefly,.flock{display:none}
+[data-theme=dark] :is(.star,.meteor,.firefly),[data-theme=luna] .flock{display:block}
+.star{
+ width:2px;height:2px;border-radius:50%;background:#e9f7ff;box-shadow:0 0 5px #9acdff;
+ animation:twinkle var(--period) ease-in-out infinite
+}
+.star:nth-child(3n){width:1px;height:1px}
+.star:nth-child(8n):before,.star:nth-child(8n):after{
+ content:"";position:absolute;left:-3px;top:.5px;width:8px;height:1px;
+ background:linear-gradient(90deg,transparent,#c9efff,transparent)
+}
+.star:nth-child(8n):after{transform:rotate(90deg)}
+@keyframes twinkle{
+ 0%,100%{opacity:.16;transform:scale(.6)}
+ 43%{opacity:.88;transform:scale(1.12)}
+ 66%{opacity:.35;transform:scale(.84)}
+ 75%{opacity:.72;transform:scale(1)}
+}
+.meteor{
+ top:4%;left:67%;width:clamp(62px,9vw,150px);height:2px;opacity:0;
+ background:linear-gradient(90deg,#fff,#acdfff88 21%,transparent);border-radius:100%;
+ transform-origin:left;animation:fall 13s 1.1s ease-in infinite
+}
+.meteor:after{content:"";position:absolute;left:0;top:-1px;width:4px;height:4px;border-radius:100%;background:#fff;box-shadow:0 0 6px 2px #8ad2ff}
+.meteor.second-pass{left:39%;top:10%;animation-delay:7s;animation-duration:19s}
+@keyframes fall{
+ 0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.1)}
+ 1.4%{opacity:1}
+ 5%{opacity:.82;transform:translate(-19vw,8vw) rotate(-24deg) scaleX(1)}
+ 8%,100%{opacity:0;transform:translate(-29vw,12.4vw) rotate(-24deg) scaleX(.18)}
+}
+.firefly{
+ width:4px;height:4px;background:#f8ffbb;box-shadow:0 0 5px 2px #c6fb6db5,0 0 14px 3px #98e93f88;
+ border-radius:50%;animation:glide var(--period) infinite ease-in-out alternate
+}
+.firefly:nth-child(odd){animation-direction:alternate-reverse;width:3px;height:3px}
+@keyframes glide{
+ 0%{opacity:.04;transform:translate(-13px,5px) scale(.4)}
+ 30%{opacity:.7;transform:translate(3px,-14px) scale(1)}
+ 56%{opacity:.18;transform:translate(15px,-4px) scale(.7)}
+ 75%{opacity:.85;transform:translate(26px,-23px) scale(.92)}
+ 100%{opacity:.07;transform:translate(17px,-40px) scale(.4)}
+}
+.flock{position:absolute;left:0;top:16%;animation:cross-sky 32s linear -6s infinite}
+@keyframes cross-sky{
+ 0%{transform:translate(-140px,3vh)}
+ 28%{transform:translate(33vw,-4vh)}
+ 56%{transform:translate(70vw,3vh)}
+ 86%,100%{transform:translate(115vw,-5vh)}
+}
+.bird{width:22px;height:9px;opacity:.74;animation:soar 4s ease-in-out infinite alternate}
+.bird:nth-child(2){left:33px;top:-14px;scale:.8;animation-delay:-1s}
+.bird:nth-child(3){left:66px;top:-29px;scale:.68;animation-delay:-2s}
+.bird:nth-child(4){left:28px;top:18px;scale:.92;animation-delay:-.4s}
+.bird:nth-child(5){left:55px;top:31px;scale:.7;animation-delay:-1.8s}
+.bird:before,.bird:after{
+ content:"";position:absolute;top:6px;width:55%;height:5px;border-top:2px solid #132749;
+ border-radius:60% 90% 0 0;transform-origin:right top;animation:wing 1.4s ease-in-out infinite
+}
+.bird:after{right:0;transform-origin:left top;border-radius:90% 60% 0 0;animation-name:other-wing}
+.bird:nth-child(even):before,.bird:nth-child(even):after{animation-delay:-.6s;animation-duration:1.65s}
+@keyframes soar{to{transform:translate(-6px,8px)}}
+@keyframes wing{0%,45%,100%{transform:rotate(10deg)}70%{transform:rotate(34deg)}86%{transform:rotate(-9deg)}}
+@keyframes other-wing{0%,45%,100%{transform:rotate(-10deg)}70%{transform:rotate(-34deg)}86%{transform:rotate(9deg)}}
+
+/* Feedback on the desktop, in Explorer and on the taskbar. */
+.window{transform-origin:0 0}
+@media screen{
+ .xp #main>.window.leaving[hidden]{display:flex!important;visibility:visible!important;pointer-events:none!important}
+ .xp #main>.window.leaving .bar{background:var(--title)}
+}
+#start-menu{transform-origin:bottom left}
+#calendar:not([hidden]),#menu:not([hidden]),#notice:not(:empty){animation:unfold .22s ease-out;transform-origin:bottom right}
+#menu:not([hidden]){transform-origin:left top}
+@keyframes unfold{from{opacity:0;transform:scale(.93) translateY(6px)}to{opacity:1;transform:none}}
+#surface:not(.busy) .signature>.ico{animation:float-flag 5s ease-in-out infinite}
+@keyframes float-flag{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.signature .job{position:relative}
+@media (min-width:741px) and (min-height:531px){
+ .signature .job:before{
+  position:absolute;content:"";bottom:-1px;left:0;width:25%;height:3px;border-radius:100%;opacity:0;
+  background:linear-gradient(90deg,transparent,#e1f6ff,transparent);filter:drop-shadow(0 0 3px #6dccff);
+  animation:scan-line 5s .5s ease-in-out infinite
+ }
+}
+@keyframes scan-line{0%,45%,100%{opacity:0;transform:translateX(0)}52%{opacity:1}83%{opacity:0;transform:translateX(300%)}}
+.signature .enter .ico{animation:invite 4.8s 1s ease-in-out infinite}
+@keyframes invite{0%,74%,100%{translate:0 0}81%,93%{translate:5px 0}87%{translate:1px 0}}
+#start .ico,.quick .ico,.start-grid .ico,.toolbar .ico,.child-nav .ico,.tool-list .ico,#tasks button .ico{
+ transition:transform .24s cubic-bezier(.17,.84,.36,1.6)
+}
+#start:is(:hover,:focus-visible) .ico{transform:rotate(-12deg) scale(1.14)}
+:is(.quick,.start-grid,.tool-list,.child-nav,#tasks) :is(a,button):is(:hover,:focus-visible) .ico{transform:translateY(-2px) rotate(-5deg) scale(1.1)}
+#shortcuts a,.tiles a,.case-card,.xp-btn,.bar button,#start,#tasks button{transition:background-color .14s,box-shadow .18s,filter .16s,scale .14s}
+#shortcuts a:is(:hover,:focus-visible) .ico,.tiles a:is(:hover,:focus-visible) .ico,.case-card:is(:hover,:focus-visible) .ico{
+ animation:icon-spring .48s cubic-bezier(.25,.78,.28,1) both
+}
+@keyframes icon-spring{
+ 0%{transform:none}
+ 36%{transform:translateY(-6px) rotate(-7deg) scale(1.13)}
+ 70%{transform:translateY(-1px) rotate(3deg) scale(1.04)}
+ 100%{transform:translateY(-3px) scale(1.08)}
+}
+:is(#shortcuts,.tiles,.cases) a:active,.xp-btn:active,#start:active,#tasks button:active,.bar button:active{scale:.94}
+#display:hover .ico{transform:rotate(24deg) scale(1.13)}
+#folders details[open]>div{animation:unfold .23s ease-out;transform-origin:top}
+#pointer svg{transform-origin:1px 2px;transition:transform .14s}
+#pointer svg path+path{transition:opacity .14s}
+.trail,.tap-ring{position:fixed;z-index:9999;pointer-events:none;border-radius:50%}
+.trail{
+ width:6px;height:6px;margin:-3px;background:#c9fbff;box-shadow:0 0 5px 1px #46c8ff,0 0 0 1px #0658ac;
+ animation:trace .37s ease-out forwards
+}
+.trail.check{
+ width:13px;height:13px;margin:-6px;background:#0c823f;box-shadow:0 0 0 1px #f2fff7,0 1px 5px #103e46aa;
+ animation-duration:.52s
+}
+.trail.check:after{content:"";position:absolute;left:3px;top:3px;width:6px;height:3px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+@keyframes trace{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:translateY(8px) scale(.24)}}
+.tap-ring{width:46px;height:46px;margin:-23px;border:2px solid white;box-shadow:0 0 7px #52d4ff,inset 0 0 5px #31bfff;animation:tap .38s ease-out forwards}
+@keyframes tap{from{opacity:1;transform:scale(.12)}to{opacity:0;transform:scale(1.2)}}
+[data-motion=off] *::before,[data-motion=off] *::after{transition:none!important;animation:none!important}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}}
