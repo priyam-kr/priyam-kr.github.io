@@ -45,8 +45,12 @@ public final class PortfolioTests {
             check(home.indexOf("data-case=\"database-migrations\"")<home.indexOf("data-case=\"automation-scripting\"")&&home.indexOf("data-case=\"automation-scripting\"")<home.indexOf("data-case=\"crash-diagnostics\""),"Automation is the second homepage card");
             String orderedStudies=Files.readString(output.resolve("case-studies.html"));
             check(orderedStudies.indexOf("id=\"database-migrations\"")<orderedStudies.indexOf("id=\"automation-scripting\"")&&orderedStudies.indexOf("id=\"automation-scripting\"")<orderedStudies.indexOf("id=\"crash-diagnostics\""),"Automation is the second detailed expertise area");
-            String orderedProfile=Files.readString(output.resolve("profile.html"));
-            check(orderedProfile.indexOf("<strong>Database testing &amp; data integrity.")<orderedProfile.indexOf("<strong>Automation &amp; Scripting.")&&orderedProfile.indexOf("<strong>Automation &amp; Scripting.")<orderedProfile.indexOf("<strong>Windows diagnostics &amp; troubleshooting."),"Automation is the second recruiter capability");
+            String cv=home.substring(home.indexOf("<article id=\"profile\""),home.indexOf("</article>",home.indexOf("<article id=\"profile\"")));
+            check(cv.contains("Software QA Engineer") && cv.contains("Technical &amp; System Testing"),"Uploaded CV headline");
+            check(count(cv,"<h3>")==7 && cv.contains("LiveKit") && cv.contains("AutoIt") && cv.contains("ProcDump") && cv.contains("PostgreSQL"),"All résumé sections and technical experience");
+            check(cv.contains("Pakur Polytechnic College") && cv.contains("GL Bajaj") && cv.contains("JARVIS") && cv.contains("Student Database Management System") && cv.contains("Cisco Networking Academy"),"Education, projects and certifications from the uploaded CV");
+            check(cv.contains("mailto:"+content.profile().email()) && cv.contains(content.profile().linkedin()) && cv.contains(content.profile().siteUrl()) && !cv.contains("tel:") && !cv.contains("Phone:"),"Public résumé has email, LinkedIn and portfolio links only");
+            check(count(home,"href=\"assets/Priyam-Kumar-QA-Resume.pdf?v=cv-20261219\"")==2,"Both download buttons use the same current PDF");
             String detailPage=Files.readString(output.resolve("case-studies.html"));
             String recruiter=Files.readString(output.resolve("profile.html"));
             for(String tool:automation.tools()) check(home.contains(tool)&&detailPage.contains(tool)&&recruiter.contains(tool),"Scripting skill present across all content pages: "+tool);
@@ -58,7 +62,7 @@ public final class PortfolioTests {
             String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
             check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
-            check(home.contains("assets/style.css?v=xp7") && home.contains("assets/site.js?v=xp7"),"Matched viewport asset versions");
+            check(home.contains("assets/style.css?v=xp8") && home.contains("assets/site.js?v=xp8"),"Current stylesheet and script versions");
             check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
             check(js.contains("window.visualViewport") && js.contains("pageshow") && js.contains("orientationchange"),"Visual viewport and session restore hooks");
             check(!js.contains("display=\"contents\"") && layout.contains(".xp #top{display:flex"),"Bounded Explorer content column");
@@ -76,11 +80,14 @@ public final class PortfolioTests {
             check(home.contains("The Recycle Bin is empty.</p>") && !home.contains("id=\"closed\"") && js.contains("\"0 objects\""),"Empty Recycle Bin shows zero objects");
             check(!js.contains("updateBin") && !js.contains("closed.add") && !js.contains("recover\""),"Closing a window cannot add a Recycle Bin entry");
             check(home.contains("id=\"scenery\" aria-hidden=\"true\"") && layout.contains("@keyframes twinkle") && layout.contains("@keyframes cross-sky"),"Decorative day and night motion");
-            check(js.contains("enterWindow(explorer,restoring,source)") && js.contains("leaveWindow(explorer,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
+            check(js.contains("enterWindow(explorer,restoring,origin)") && js.contains("leaveWindow(explorer,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
             check(js.contains("prefers-reduced-motion") && js.contains("transitions.keys()") && layout.contains("[data-motion=off] *::before"),"Motion toggle covers scripts and decorative effects");
             check(js.contains("trail check") && js.contains("tap-ring") && layout.contains("@keyframes icon-spring"),"Cursor, touch and icon feedback");
             check(count(js,"node(\"section\",\"window\")")==1 && count(js,"tasks.append(task)")==1 && !js.contains("tasks.append(w.task)"),"One shared Explorer and taskbar button");
             check(home.contains("role=\"tablist\"") && js.contains("aria-selected") && js.contains("tabpanel") && js.contains("aria-controls"),"Folder tabs are labeled and selectable");
+            check(js.contains("setMaximized(true)") && js.contains("function setMaximized(max)"),"New Explorer sessions start maximized");
+            check(js.contains("function folderFor(") && js.contains("if(study)continue;") && js.contains("function navigate(step)") && js.contains("entry.history"),"Case studies share the source folder and use per-tab history");
+            check(js.contains("strip.insertBefore(entry.item") && js.contains("function activateTab(folder)"),"Independent folders open next to the active tab");
             check(js.contains("function closeTab(") && js.contains("ArrowLeft") && js.contains("ArrowRight") && js.contains("function fitTabs("),"Keyboard controls and overflow handling");
             check(home.contains("Selected QA work") && home.contains("class=\"feature-list\"") && home.contains("All 9 areas"),"Desktop links to selected QA examples");
             check(count(home,"download=\"Priyam-Kumar-QA-Resume.pdf\"")==2 && home.contains("mailto:"+content.profile().email()),"Direct PDF and email actions");
@@ -95,7 +102,7 @@ public final class PortfolioTests {
             check(home.contains("data-initial=\"desktop\"")&&recruiter.contains("data-initial=\"profile\"")&&detailPage.contains("data-initial=\"work\""),"Legacy page entry points");
             check(home.contains("mailto:"+content.profile().email())&&home.contains(content.profile().github())&&home.contains(content.profile().linkedin()),"Email and professional profiles linked");
             for(String asset:PortfolioBuilder.ASSETS) check(Arrays.equals(Files.readAllBytes(output.resolve("assets").resolve(asset)),Resources.bytes("assets/"+asset)),"Published asset matches source: "+asset);
-            check(Files.readString(output.resolve("profile.html")).contains(content.profile().siteUrl()),"Recruiter brief points to requested URL");
+            check(Files.readString(output.resolve("profile.html")).contains(content.profile().siteUrl()),"Résumé points to requested URL");
             check(Files.isRegularFile(output.resolve(".nojekyll")),"GitHub Pages static output marker");
             for(String page:PortfolioBuilder.PAGES) {
                 String generated=Files.readString(output.resolve(page+".html"));
@@ -114,7 +121,7 @@ public final class PortfolioTests {
             var edited=new Content.Profile("Example & Tester",p.firstName(),"Quality & Reliability",p.email(),p.linkedin(),p.github(),p.experience(),p.qualification(),p.siteUrl());
             String changed=new PortfolioBuilder(new Content(edited,content.cases(),content.pages())).page("profile");
             check(changed.contains("Example &amp; Tester"),"Editing profile name safely changes generated page");
-            check(changed.contains("Quality &amp; Reliability"),"Editing role safely changes recruiter brief");
+            check(changed.contains("Quality &amp; Reliability"),"Editing role safely changes portfolio introduction");
             Files.writeString(output.resolve("index.html"),home+"<a href=\"missing-page.html\">Missing</a>");
             rejects(()->SiteValidator.validate(output,content),"Broken local link stops the build");
             Files.writeString(output.resolve("index.html"),home+"<span id=\"main\"></span>");

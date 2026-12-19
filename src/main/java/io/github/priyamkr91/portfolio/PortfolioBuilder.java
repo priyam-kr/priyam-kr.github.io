@@ -60,16 +60,13 @@ public final class PortfolioBuilder {
         });
         var cards=new StringBuilder();
         var studies=new StringBuilder();
-        var profile=new StringBuilder();
         for(var c:content.cases()) {
             var fields=caseValues(c);
             cards.append(template("card",fields));
             studies.append(template("detail",fields));
-            profile.append("<li><strong>").append(html(c.domain())).append(".</strong> ").append(html(c.profileSummary())).append("</li>");
         }
         values.put("CARDS",cards.toString());
         values.put("FULL_STUDIES",studies.toString());
-        values.put("PROFILE_CASES",profile.toString());
         values.put("CASE_COUNT",Integer.toString(content.cases().size()));
         for (String component : List.of("icons","testing-lens","profile","case-studies","contact","nav","footer"))
             values.put(component.toUpperCase(Locale.ROOT).replace('-','_'),template(component,values));

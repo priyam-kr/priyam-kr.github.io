@@ -18,7 +18,11 @@ PASS: Automation card and tab content generated
 PASS: Nine-area count displayed
 PASS: Automation is the second homepage card
 PASS: Automation is the second detailed expertise area
-PASS: Automation is the second recruiter capability
+PASS: Uploaded CV headline
+PASS: All résumé sections and technical experience
+PASS: Education, projects and certifications from the uploaded CV
+PASS: Public résumé has email, LinkedIn and portfolio links only
+PASS: Both download buttons use the same current PDF
 PASS: Scripting skill present across all content pages: AutoIt v3
 PASS: Scripting skill present across all content pages: Batch scripting
 PASS: Scripting skill present across all content pages: PowerShell
@@ -31,7 +35,7 @@ PASS: Diagnostic tool present across all content pages: ProcDump
 PASS: Diagnostic tool present across all content pages: WinDbg
 PASS: Diagnostic tool present across all content pages: ANTS Memory Profiler
 PASS: Responsive window and print styles
-PASS: Matched viewport asset versions
+PASS: Current stylesheet and script versions
 PASS: Phone windows bounded by safe area and taskbar
 PASS: Visual viewport and session restore hooks
 PASS: Bounded Explorer content column
@@ -59,6 +63,9 @@ PASS: Motion toggle covers scripts and decorative effects
 PASS: Cursor, touch and icon feedback
 PASS: One shared Explorer and taskbar button
 PASS: Folder tabs are labeled and selectable
+PASS: New Explorer sessions start maximized
+PASS: Case studies share the source folder and use per-tab history
+PASS: Independent folders open next to the active tab
 PASS: Keyboard controls and overflow handling
 PASS: Desktop links to selected QA examples
 PASS: Direct PDF and email actions
@@ -90,7 +97,7 @@ PASS: Published asset matches source: favicon.svg
 PASS: Published asset matches source: meadow.webp
 PASS: Published asset matches source: computer.webp
 PASS: Published asset matches source: Priyam-Kumar-QA-Resume.pdf
-PASS: Recruiter brief points to requested URL
+PASS: Résumé points to requested URL
 PASS: GitHub Pages static output marker
 PASS: Deterministic page: index
 PASS: Unique canonical URL: index
@@ -105,9 +112,9 @@ PASS: Sitemap includes the three content pages
 PASS: Sitemap excludes error page and includes recruiter brief
 PASS: Crawler instructions point to correct sitemap
 PASS: Editing profile name safely changes generated page
-PASS: Editing role safely changes recruiter brief
+PASS: Editing role safely changes portfolio introduction
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 110
+Java checks passed: 117
 Generated 9 expertise areas, 4 pages and 6 assets in docs/

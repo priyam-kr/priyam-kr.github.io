@@ -10,8 +10,8 @@ Java reads the profile and expertise records, validates them, and generates the 
 
 ## What the portfolio includes
 
-- Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell) and Windows diagnostics (ProcDump, WinDbg, UMDH, GFlags and ANTS Memory Profiler), supporting case studies and a printable recruiter brief.
-- A dark desktop with nine shortcuts, a working Start menu, a clock and a calendar. Open multiple folders and case studies as tabs in one Explorer window. The + button opens a folder picker. The red close button returns to the desktop. The Recycle Bin stays empty.
+- Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell) and Windows diagnostics (ProcDump, WinDbg, UMDH, GFlags and ANTS Memory Profiler), supporting case studies and a printable résumé.
+- A dark desktop with nine shortcuts, a working Start menu, a clock and a calendar. Explorer opens maximized. Related examples stay in their folder tab. Other folders open beside the active tab. Each tab keeps its own Back and Forward history. The + button opens a folder picker. The red close button returns to the desktop. The Recycle Bin stays empty.
 - Three featured cases on the desktop, a direct email link and a [one-page PDF résumé](docs/assets/Priyam-Kumar-QA-Resume.pdf).
 - A light theme, a QA cursor, motion controls and a layout that fits the available space on phones.
 - Direct links to the [résumé](https://priyam-kr.github.io/profile.html) and [QA expertise](https://priyam-kr.github.io/case-studies.html).
@@ -34,7 +34,8 @@ There is no need to regenerate `docs/` on your own computer for an online source
 | --- | --- |
 | Name, email, LinkedIn, role, experience and website address | `src/main/resources/content/profile.properties` |
 | QA experience, tools and supporting examples | `src/main/resources/content/cases/` |
-| Downloadable résumé (static file, update separately when experience changes) | `src/main/resources/assets/Priyam-Kumar-QA-Resume.pdf` |
+| Résumé tab | `src/main/resources/templates/profile.html` |
+| Downloadable résumé (update separately when experience changes) | `src/main/resources/assets/Priyam-Kumar-QA-Resume.pdf` |
 | Page titles and search descriptions | `src/main/resources/content/pages.properties` |
 | Page layout and reusable sections | `src/main/resources/templates/` |
 | Colors, spacing and browser interactions | `src/main/resources/assets/` |

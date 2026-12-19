@@ -6,8 +6,8 @@
   const narrow = matchMedia("(max-width:760px), (max-height:530px)");
   const labels = new Map(all("#main > [data-title]").map(s => [s.id,s.dataset.title]));
   const menu = $("#menu"), startMenu = $("#start-menu"), clock = $("#clock");
-  const historyList = [], signalDelay = 5000;
-  let booting = true, index = -1, gesture, lastMenu, timer, alertTimer, audio;
+  const signalDelay = 5000;
+  let booting = true, gesture, lastMenu, timer, alertTimer, audio;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let motion=read("motion")==="on" || (read("motion")!=="off" && !reduced.matches);
   let sound=false, currentSlide=0;
@@ -120,7 +120,14 @@
     if(motion){
       const target=closing?"translate(5%,5%) scale(.90)":fromRect(w.task.getBoundingClientRect(),el.getBoundingClientRect());
       effect=animate(el,[{opacity:1,transform:"none"},{opacity:0,transform:target}],closing?165:245,0,"both");
-      if(effect)el.classList.add("leaving");
+      if(effect){
+        el.classList.add("leaving");
+        // An offscreen frame can pause its animation timeline. Finish removing
+        // this window even then, without canceling a subsequent reopen.
+        setTimeout(()=>{
+          if(transitions.get(el)===effect)stopTransition(el);
+        },closing?245:325);
+      }
     }
     // A departing window is immediately removed from navigation and hit testing.
     el.hidden=true;
@@ -142,14 +149,14 @@
 
   // Each section keeps its original DOM, form state and scroll position.
   // There is exactly one Explorer frame and one running task.
-  const views=new Map(), order=[];
+  const views=new Map(), tabs=new Map(), order=[];
   const frame=node("section","window"), task=node("button");
   const columns=$("#top .explorer"), folders=$("#folders");
   const strip=$("#folder-tabs"), path=$("#path");
   const bar=$("#chrome").content.firstElementChild.cloneNode(true);
   const status=$("#statusbar").content.firstElementChild.cloneNode(true);
   const explorer={el:frame,task,placed:false};
-  let selected=null;
+  let selected=null, currentTab=null;
   frame.hidden=task.hidden=true;
   frame.id="explorer-window"; frame.tabIndex=-1;
   task.dataset.task="explorer"; task.setAttribute("aria-controls",frame.id);
@@ -161,23 +168,20 @@
   frame.append(bar,$(".menu-row"),tools,$("#folder-strip"),columns,status);
   desk.append(frame);
   const destinations=["top","work","toolkit","approach","about","profile","contact","bin","help"];
-  const shortNames={
-    "automation-scripting":"Automation","crash-diagnostics":"Diagnostics",
-    "database-migrations":"Databases","desktop-regressions":"Desktop QA",
-    "licensing-notifications":"Licensing","live-meeting-workflows":"Meetings",
-    "memory-reliability":"Memory","release-validation":"Releases","video-streaming":"Streaming"
-  };
   for(const [id,title] of labels){
     const view=document.getElementById(id);
     view.hidden=true;
     if(id!=="top")view.classList.add("document");
     view.setAttribute("role","tabpanel");
     view.tabIndex=id==="top"?-1:0;
-    const parent=view.matches(".full-study")?"work":"top";
+    const study=view.matches(".full-study");
+    columns.append(view);
+    views.set(id,{id,title,view,study,side:id==="top"});
     if(!path.querySelector('option[value="'+id+'"]')){
-      const option=node("option","",parent==="work"?"QA Expertise / "+title:title);
+      const option=node("option","",study?"QA Expertise / "+title:title);
       option.value=id; path.append(option);
     }
+    if(study)continue;
     const item=node("div","folder-item");
     item.setAttribute("role","presentation");
     const tab=node("button","folder-tab");
@@ -185,13 +189,12 @@
     tab.setAttribute("role","tab");
     tab.setAttribute("aria-controls",id);
     tab.setAttribute("aria-label",title);
-    tab.append(icon(view.dataset.icon),node("span","",shortNames[id]||title));
+    tab.append(icon(view.dataset.icon),node("span","",title));
     const close=node("button","tab-close","×");
     close.dataset.remove=id;close.title="Close "+title+" tab";
     close.setAttribute("aria-label",close.title);
     item.append(tab,close);
-    columns.append(view);
-    views.set(id,{id,title,view,tab,item,close,parent,side:id==="top"});
+    tabs.set(id,{id,tab,item,close,history:[],index:0});
   }
   function folderLink(id){
     const a=link(id,labels.get(id),views.get(id).view.dataset.icon);
@@ -239,7 +242,7 @@
     const need=overflow && strip.scrollWidth>strip.clientWidth+left.offsetWidth+right.offsetWidth+1;
     left.hidden=right.hidden=!need;
     if(revealCurrent){
-      const start=selected.item.offsetLeft,end=start+selected.item.offsetWidth;
+      const start=currentTab.item.offsetLeft,end=start+currentTab.item.offsetWidth;
       if(start<strip.scrollLeft)strip.scrollLeft=start;
       else if(end>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=end-strip.clientWidth;
     }
@@ -254,9 +257,9 @@
     frame.classList.toggle("printing",visible);
     task.setAttribute("aria-pressed",String(visible));
     $("#surface").classList.toggle("busy",visible);
-    $("#surface").inert=visible&&narrow.matches;
-    $("[data-action=back]").disabled=index<=0;
-    $("[data-action=forward]").disabled=index>=historyList.length-1;
+    $("#surface").inert=visible&&(narrow.matches||frame.classList.contains("max"));
+    $("[data-action=back]").disabled=!visible||!currentTab||currentTab.index===0;
+    $("[data-action=forward]").disabled=!visible||!currentTab||currentTab.index+1>=currentTab.history.length;
     syncPanes();fitTabs();
   }
   function address(id){
@@ -272,90 +275,129 @@
     const {id,title}=selected;
     $("span",status).textContent=id==="top"?"6 objects":id==="work"?$("#results").textContent:id==="bin"?"0 objects":title;
   }
-  function selectTab(next,entering){
-    const prior=selected;
-    const isNew=!next.item.isConnected;
-    if(isNew){
-      order.push(next.id);strip.append(next.item);
-      next.view.setAttribute("aria-labelledby",next.tab.id);
+  // Each top-level folder owns its history. Drilling into a related example
+  // updates its panel, while opening a different folder creates a neighbor.
+  function folderFor(page,source){
+    if(!page.study)return page.id;
+    const folder=source?.closest("#toolkit,#approach")?.id;
+    if(folder)return folder;
+    if(currentTab && ["toolkit","approach"].includes(currentTab.id) &&
+       !frame.hidden && !source && views.get(currentTab.id).view.querySelector('a[href="#'+page.id+'"]')){
+      return currentTab.id;
     }
-    if(prior && prior!==next){
-      prior.view.hidden=true;
-      prior.item.classList.remove("current");
-      prior.tab.setAttribute("aria-selected","false");
-      prior.close.tabIndex=prior.tab.tabIndex=-1;
+    return "work";
+  }
+  function scrollPane(page){
+    return page.id==="top"?$(".home",page.view):page.view;
+  }
+  function attachTab(entry){
+    const position=currentTab?order.indexOf(currentTab.id)+1:order.length;
+    strip.insertBefore(entry.item,strip.children[position]||null);
+    order.splice(position,0,entry.id);
+    entry.history=[{id:entry.id,scroll:0}];
+    entry.index=0;
+    if(entry.id==="work"){
+      $("#query").value="";$("#category").selectedIndex=0;find();
     }
-    selected=next;
-    const {view,tab,item,id,title}=next;
-    view.hidden=false;
-    if(isNew){
-      (id==="top"?$(".home",view):view).scrollTop=0;
-      if(id==="work"){
-        $("#query").value="";$("#category").selectedIndex=0;find();
+  }
+  function selectTab(entry,next,step,entering){
+    const prior=selected, previousTab=currentTab;
+    const isNew=!entry.item.isConnected;
+    if(prior){
+      previousTab.history[previousTab.index].scroll=scrollPane(prior).scrollTop;
+      if(prior!==next){
+        if(prior.study)path.querySelector('option[value="'+prior.id+'"]').textContent="QA Expertise / "+prior.title;
+        prior.view.hidden=true;
+        prior.view.removeAttribute("aria-labelledby");
+      }
+      if(previousTab!==entry){
+        previousTab.item.classList.remove("current");
+        previousTab.tab.setAttribute("aria-selected","false");
+        previousTab.close.tabIndex=previousTab.tab.tabIndex=-1;
       }
     }
+    if(isNew)attachTab(entry);
+    const {history}=entry;
+    const {id,title,view}=next;
+    if(step)entry.index+=step;
+    else if(history[entry.index].id!==id){
+      if(id===entry.id && history[entry.index-1]?.id===id)entry.index--;
+      else{
+        history.splice(++entry.index);
+        history.push({id,scroll:0});
+      }
+    }
+    selected=next;currentTab=entry;
+    const {tab,item}=entry;
+    view.hidden=false;
+    view.setAttribute("aria-labelledby",tab.id);
+    tab.setAttribute("aria-controls",id);
+    tab.title=next.study?labels.get(entry.id)+" / "+title:title;
+    scrollPane(next).scrollTop=history[entry.index].scroll;
     item.classList.add("current");
     tab.setAttribute("aria-selected","true");
-    tab.tabIndex=next.close.tabIndex=0;
+    tab.tabIndex=entry.close.tabIndex=0;
     path.value=id;
+    if(next.study)path.selectedOptions[0].textContent=tab.title;
     const up=$("[data-action=up]");
-    up.title=id==="top"?"Up to Desktop":"Up to "+labels.get(next.parent);
+    up.title=id==="top"?"Up to Desktop":"Up to "+labels.get(next.study?entry.id:"top");
     up.setAttribute("aria-label",up.title);
     task.title=title;task.setAttribute("aria-label",title);
     frame.setAttribute("aria-label",title);
     for(const label of [$(".caption",bar),task])label.replaceChildren(icon(view.dataset.icon),node("span","",title));
     setStatus();
     if(entering||prior===next)return;
-    const direction=prior&&order.indexOf(prior.id)>order.indexOf(id)?-1:1;
-    animate(view,[{opacity:.45,transform:"translateX("+direction*14+"px)"},{opacity:1,transform:"none"}],210);
+    const left=step<0 || (previousTab===entry?!next.study:order.indexOf(previousTab.id)>order.indexOf(entry.id));
+    animate(view,[{opacity:.45,transform:"translateX("+(left?-14:14)+"px)"},{opacity:1,transform:"none"}],210);
     if(isNew)animate(item,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],190);
   }
-  function openView(id,remember=true,focus=true,source=null){
+  function openView(id,{folder,focus=true,source=null,step=0}={}){
     const next=views.get(id);
     if(!next)return;
+    const entry=tabs.get(folder||folderFor(next,source));
+    const origin=source?.getBoundingClientRect();
     dismiss();
     folders.classList.remove("mobile-visible");
     const entering=frame.hidden,restoring=entering&&!task.hidden;
     if(entering)stopTransition(frame);
-    if(task.hidden)clearTabs();
+    if(task.hidden){
+      clearTabs();
+      setMaximized(true);
+    }
     frame.hidden=task.hidden=frame.inert=false;
     if(entering)place(explorer);
-    selectTab(next,entering);
-    if(remember && historyList[index]!==id){
-      historyList.splice(++index);historyList.push(id);
-    }
+    selectTab(entry,next,step,entering);
     address(id);updateTasks();
-    if(focus)next.tab.focus({preventScroll:true});
+    if(focus)entry.tab.focus({preventScroll:true});
     if(entering){
-      enterWindow(explorer,restoring,source);
+      enterWindow(explorer,restoring,origin);
       if(focus)chime();
     }
   }
+  function activateTab(folder){
+    const entry=tabs.get(folder);
+    openView(entry.history[entry.index].id,{folder});
+  }
+  function navigate(step){
+    const target=currentTab?.history[currentTab.index+step];
+    if(target)openView(target.id,{folder:currentTab.id,step});
+  }
   function clearTabs(){
-    for(const id of order){
-      const entry=views.get(id);
-      entry.view.hidden=true;
-      entry.view.removeAttribute("aria-labelledby");
-      entry.item.remove();entry.item.classList.remove("current");
+    if(selected){
+      if(selected.study)path.querySelector('option[value="'+selected.id+'"]').textContent="QA Expertise / "+selected.title;
+      selected.view.hidden=true;
+      selected.view.removeAttribute("aria-labelledby");
     }
-    order.length=historyList.length=0;index=-1;selected=null;
+    strip.replaceChildren();
+    order.length=0;currentTab=selected=null;
   }
   function closeTab(id){
     const position=order.indexOf(id);
     if(position<0)return;
     if(order.length===1){hideExplorer(true);return;}
-    const entry=views.get(id);
-    order.splice(position,1);entry.item.remove();
-    entry.view.removeAttribute("aria-labelledby");
-    // A closed tab should never reappear just because Back was pressed.
-    for(let i=0;i<historyList.length;){
-      if(historyList[i]===id || (i>0&&historyList[i]===historyList[i-1])){
-        historyList.splice(i,1);
-        if(i<=index)index--;
-      }else i++;
-    }
-    if(selected===entry)openView(order[Math.min(position,order.length-1)]);
-    else {updateTasks();selected.tab.focus({preventScroll:true});}
+    order.splice(position,1);tabs.get(id).item.remove();
+    if(currentTab.id===id)activateTab(order[Math.min(position,order.length-1)]);
+    else {updateTasks();currentTab.tab.focus({preventScroll:true});}
   }
   function hideExplorer(close=false){
     if(frame.hidden)return;
@@ -372,18 +414,22 @@
   }
   function desktop(){
     if(!frame.hidden)hideExplorer();
-    else if(!task.hidden&&selected)openView(selected.id,false);
+    else if(!task.hidden&&currentTab)activateTab(currentTab.id);
     else notice("Select a desktop icon to open a folder.");
+  }
+  function setMaximized(max){
+    frame.classList.toggle("max",max);
+    const button=$("[data-action=max]",bar);
+    button.title=max?"Restore":"Maximize";
+    button.setAttribute("aria-label",button.title);
   }
   function maximize(w){
     if(frame.hidden)return;
     stopTransition(w.el);
     const before=w.el.getBoundingClientRect();
-    const max=w.el.classList.toggle("max");
-    const b=$("[data-action=max]",w.el);
-    b.title=max?"Restore":"Maximize";b.setAttribute("aria-label",b.title);
-    if(!max)place(w);
-    syncPanes();fitTabs();
+    setMaximized(!w.el.classList.contains("max"));
+    if(!w.el.classList.contains("max"))place(w);
+    updateTasks();
     const after=w.el.getBoundingClientRect();
     animate(w.el,[{transform:fromRect(before,after)},{transform:"none"}],260);
   }
@@ -450,7 +496,7 @@
     const i=order.indexOf(tab.dataset.folder);
     if(e.key==="Delete"){e.preventDefault();closeTab(tab.dataset.folder);return;}
     const next={ArrowLeft:(i+order.length-1)%order.length,ArrowRight:(i+1)%order.length,Home:0,End:order.length-1}[e.key];
-    if(Number.isInteger(next)){e.preventDefault();openView(order[next]);}
+    if(Number.isInteger(next)){e.preventDefault();activateTab(order[next]);}
   });
   function find(){
     const q=$("#query").value.trim().toLowerCase(), c=$("#category").value;
@@ -642,14 +688,14 @@
         $(".home").classList.toggle("list-view",id==="list");break;
       case "show":desktop();break;
       case "close":hideExplorer(true);break;
-      case "close-tab":closeTab(selected.id);break;
-      case "up":if(selected.id==="top")desktop();else openView(selected.parent);break;
+      case "close-tab":closeTab(currentTab.id);break;
+      case "up":if(selected.id==="top")desktop();else openView(selected.study?currentTab.id:"top");break;
       case "scroll-left":case "scroll-right":
         strip.scrollBy({left:(id==="scroll-left"?-1:1)*Math.max(112,strip.clientWidth*.65),behavior:motion?"smooth":"auto"});break;
       case "min":hideExplorer();break;
       case "max":maximize(explorer);break;
-      case "back":if(index>0)openView(historyList[--index],false);break;
-      case "forward":if(index+1<historyList.length)openView(historyList[++index],false);break;
+      case "back":navigate(-1);break;
+      case "forward":navigate(1);break;
       case "go":openView(path.value);break;
       case "search":openView("work");$("#query").focus();$("#query").select();break;
       case "copy":copyEmail();break;
@@ -662,7 +708,7 @@
     if(b.dataset.task){
       dismiss();
       desktop();
-    } else if(b.dataset.folder)openView(b.dataset.folder);
+    } else if(b.dataset.folder)activateTab(b.dataset.folder);
     else if(b.dataset.remove)closeTab(b.dataset.remove);
     else if(b.dataset.menu){
       const already=lastMenu===b;dismiss();if(!already)showMenu(b);
@@ -672,7 +718,7 @@
       dismiss();
       if(b.getAttribute("href").startsWith("#")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
         const id=b.hash.slice(1);if(!views.has(id))return;
-        e.preventDefault();openView(id,true,true,b.getBoundingClientRect());
+        e.preventDefault();openView(id,{source:b});
       }
     }
   });
@@ -683,7 +729,7 @@
       else if(!$("#calendar").hidden)dismiss();
       else if(e.target===$("#query")&&$("#query").value)return;
       else if(folders.classList.contains("mobile-visible")){folders.classList.remove("mobile-visible");syncPanes();}
-      else if(!frame.hidden)closeTab(selected.id);
+      else if(!frame.hidden)closeTab(currentTab.id);
     }
     if(e.altKey&&e.key==="F3"){e.preventDefault();doAction("search");}
     const list=e.target.closest("#menu,#start-menu");
@@ -699,7 +745,7 @@
       if(!frame.hidden)desktop();else updateTasks();
       return;
     }
-    openView(views.has(id)?id:document.body.dataset.initial,true,false);
+    openView(views.has(id)?id:document.body.dataset.initial,{focus:false});
   }
   path.addEventListener("change",()=>openView(path.value));
   window.addEventListener("hashchange",route);
