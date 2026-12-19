@@ -11,10 +11,10 @@ PASS: JSON script-context escaping
 PASS: Strict template token validation
 PASS: Local links, fragments, IDs and excluded content validated
 PASS: Nine generated cards
-PASS: Nine window documents
+PASS: Nine case study documents
 PASS: Nine standalone studies
 PASS: Three scripting skills recorded
-PASS: Automation card and dialog generated
+PASS: Automation card and tab content generated
 PASS: Nine-area count displayed
 PASS: Automation is the second homepage card
 PASS: Automation is the second detailed expertise area
@@ -57,17 +57,22 @@ PASS: Decorative day and night motion
 PASS: Window movement and taskbar transitions
 PASS: Motion toggle covers scripts and decorative effects
 PASS: Cursor, touch and icon feedback
+PASS: One shared Explorer and taskbar button
+PASS: Folder tabs are labeled and selectable
+PASS: Keyboard controls and overflow handling
+PASS: Desktop links to selected QA examples
+PASS: Direct PDF and email actions
 PASS: Desktop shortcut menu
 PASS: Five-second rotation with transition
-PASS: Desktop window with shortcut: top
-PASS: Desktop window with shortcut: about
-PASS: Desktop window with shortcut: toolkit
-PASS: Desktop window with shortcut: work
-PASS: Desktop window with shortcut: approach
-PASS: Desktop window with shortcut: profile
-PASS: Desktop window with shortcut: contact
-PASS: Desktop window with shortcut: help
-PASS: Desktop window with shortcut: bin
+PASS: Explorer folder with shortcut: top
+PASS: Explorer folder with shortcut: about
+PASS: Explorer folder with shortcut: toolkit
+PASS: Explorer folder with shortcut: work
+PASS: Explorer folder with shortcut: approach
+PASS: Explorer folder with shortcut: profile
+PASS: Explorer folder with shortcut: contact
+PASS: Explorer folder with shortcut: help
+PASS: Explorer folder with shortcut: bin
 PASS: Reachable practical example: database-migrations
 PASS: Reachable practical example: automation-scripting
 PASS: Reachable practical example: crash-diagnostics
@@ -84,6 +89,7 @@ PASS: Published asset matches source: site.js
 PASS: Published asset matches source: favicon.svg
 PASS: Published asset matches source: meadow.webp
 PASS: Published asset matches source: computer.webp
+PASS: Published asset matches source: Priyam-Kumar-QA-Resume.pdf
 PASS: Recruiter brief points to requested URL
 PASS: GitHub Pages static output marker
 PASS: Deterministic page: index
@@ -103,5 +109,5 @@ PASS: Editing role safely changes recruiter brief
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 104
-Generated 9 expertise areas, 4 pages and 5 assets in docs/
+Java checks passed: 110
+Generated 9 expertise areas, 4 pages and 6 assets in docs/

@@ -1,11 +1,25 @@
 <div id="scenery" aria-hidden="true"></div>
 <div id="surface">
+<div class="showcase">
 <a class="signature" href="#top" aria-label="Open @@NAME@@’s portfolio">
   <svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>
   <span><strong>@@NAME@@</strong><span class="job">@@PROFILE_ROLE@@</span>
-    <span class="enter" data-pic="go">Open My Portfolio</span>
   </span>
 </a>
+<div class="quick-contact">
+  <a href="#top" data-pic="go">Open portfolio</a>
+  <a href="assets/Priyam-Kumar-QA-Resume.pdf" data-pic="resume" download="Priyam-Kumar-QA-Resume.pdf" aria-label="Download résumé PDF">Résumé PDF</a>
+  <a href="mailto:@@EMAIL@@" data-pic="mail" title="@@EMAIL@@">Email me</a>
+</div>
+<section class="featured" aria-labelledby="selected-work">
+  <header><h2 id="selected-work">Selected QA work</h2><a href="#work">All @@CASE_COUNT@@ areas <span aria-hidden="true">›</span></a></header>
+  <div class="feature-list">
+    <a data-pic="terminal" href="#automation-scripting"><span><strong>Test automation</strong><small>I wrote AutoIt scripts to automate Windows application tests.</small></span></a>
+    <a data-pic="database" href="#database-migrations"><span><strong>Database migrations</strong><small>I verified a fix for skipped tables without primary keys.</small></span></a>
+    <a data-pic="search" href="#crash-diagnostics"><span><strong>Crash analysis</strong><small>I captured a crash with ProcDump and inspected the exception in WinDbg.</small></span></a>
+  </div>
+</section>
+</div>
 <nav id="shortcuts" aria-label="Desktop shortcuts">
   <a href="#top" data-pic="pc">My Portfolio</a>
   <a href="#work" data-pic="expertise">QA Expertise</a>

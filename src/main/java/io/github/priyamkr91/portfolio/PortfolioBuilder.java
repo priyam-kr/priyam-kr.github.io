@@ -9,7 +9,7 @@ import static io.github.priyamkr91.portfolio.Templates.*;
 /** Generates the actual portfolio pages from profile data, expertise records and reusable components. */
 public final class PortfolioBuilder {
     static final List<String> PAGES = List.of("index","case-studies","profile","404");
-    static final List<String> ASSETS = List.of("style.css","site.js","favicon.svg","meadow.webp","computer.webp");
+    static final List<String> ASSETS = List.of("style.css","site.js","favicon.svg","meadow.webp","computer.webp","Priyam-Kumar-QA-Resume.pdf");
     private final Content content;
     public PortfolioBuilder() throws IOException { this(Content.load()); }
     PortfolioBuilder(Content content) { this.content=content; }

@@ -13,7 +13,7 @@
   <div class="toolbar">
     <button data-action="back" data-pic="back" aria-label="Back" title="Back">Back</button>
     <button data-action="forward" data-pic="forward" aria-label="Forward" title="Forward"></button>
-    <button data-action="show" data-pic="up" title="Up to Desktop" aria-label="Up to Desktop"></button>
+    <button data-action="up" data-pic="up" title="Up to Desktop" aria-label="Up to Desktop"></button>
     <i></i><button data-action="search" data-pic="search">Search</button>
     <button data-action="folders" data-pic="folder" aria-pressed="true">Folders</button>
     <i></i><button data-menu="Views" data-pic="views" aria-label="Change view" title="Change view"></button>
@@ -28,8 +28,15 @@
     </select></div>
     <button data-action="go" data-pic="go">Go</button>
   </div>
+  <div id="folder-strip">
+    <button data-action="scroll-left" aria-label="Scroll tabs left" hidden>‹</button>
+    <div id="folder-tabs" role="tablist" aria-label="Open folders"></div>
+    <button data-action="scroll-right" aria-label="Scroll tabs right" hidden>›</button>
+    <button data-menu="NewTab" title="Open folder in a new tab" aria-label="Open folder in a new tab" aria-expanded="false">+</button>
+  </div>
   <div class="explorer">
     <aside id="folders">
+      <details id="section-list" hidden open><summary>Portfolio folders</summary><div></div></details>
       <details open>
         <summary>Portfolio Tasks</summary>
         <div>
@@ -112,8 +119,10 @@
   <h2>Using this desktop</h2>
   <p>Open any icon with a single click or tap. Use Start to find your way back at any time.</p>
   <h3>Explore my work</h3><p><a href="#work">Search QA Expertise</a> for tools and methods. Each result includes a practical example. My <a href="#profile">résumé</a> has a print and PDF option.</p>
-  <h3>Manage windows</h3><p>Drag a title bar to move a window. Double-click it to maximize or restore. Drag the bottom-right corner to resize. Click a window on the taskbar to minimize or restore it.</p>
-  <p>Use Tab and Enter to navigate, Esc to dismiss a menu or close the focused window, and Alt + F3 to search. On small screens, windows fit the display automatically.</p>
+  <h3>Browse folders in tabs</h3><p>Choose a folder or a case study to open it in the same Explorer window. Use the + button to pick another folder. Select an existing tab to return to it. On a phone, swipe across the tabs to see more.</p>
+  <p>Use the small × on a tab to close just that folder. The red × closes the whole window. The taskbar button minimizes or restores all your tabs together.</p>
+  <h3>Window and keyboard controls</h3><p>Drag the title bar to move Explorer, double-click to maximize or restore, and drag the bottom-right corner to resize. On a phone, Explorer fits the screen automatically.</p>
+  <p>Use Tab and Enter to navigate. With a tab focused, use the arrow keys to switch tabs or Delete to close one. Esc dismisses a menu or closes the current tab. Alt + F3 opens search.</p>
   <h3>Desktop shortcuts</h3><p>All six portfolio sections have their own desktop icons. Closing a window leaves its shortcut in place. Select the desktop clock to browse the calendar.</p>
   <h3>Display</h3><p>Use Start to show or hide the clock, change the theme or pause animations. Preferences are saved in this browser when storage is available.</p>
 </section>

@@ -36,11 +36,11 @@ public final class PortfolioTests {
             builder.build(output); check(true,"Local links, fragments, IDs and excluded content validated");
             String home=Files.readString(output.resolve("index.html"));
             check(count(home,"class=\"case-card\" data-category=")==9,"Nine generated cards");
-            check(count(home,"class=\"full-study\" id=")==9,"Nine window documents");
+            check(count(home,"class=\"full-study\" id=")==9,"Nine case study documents");
             check(count(Files.readString(output.resolve("case-studies.html")),"class=\"full-study\" id=")==9,"Nine standalone studies");
             var automation=content.cases().stream().filter(c->c.id().equals("automation-scripting")).findFirst().orElseThrow();
             check(automation.tools().equals(List.of("AutoIt v3","Batch scripting","PowerShell")),"Three scripting skills recorded");
-            check(home.contains("data-case=\"automation-scripting\"")&&home.contains("id=\"automation-scripting\""),"Automation card and dialog generated");
+            check(home.contains("data-case=\"automation-scripting\"")&&home.contains("id=\"automation-scripting\""),"Automation card and tab content generated");
             check(home.contains("9 practice areas"),"Nine-area count displayed");
             check(home.indexOf("data-case=\"database-migrations\"")<home.indexOf("data-case=\"automation-scripting\"")&&home.indexOf("data-case=\"automation-scripting\"")<home.indexOf("data-case=\"crash-diagnostics\""),"Automation is the second homepage card");
             String orderedStudies=Files.readString(output.resolve("case-studies.html"));
@@ -58,7 +58,7 @@ public final class PortfolioTests {
             String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
             check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
-            check(home.contains("assets/style.css?v=xp6") && home.contains("assets/site.js?v=xp6"),"Matched viewport asset versions");
+            check(home.contains("assets/style.css?v=xp7") && home.contains("assets/site.js?v=xp7"),"Matched viewport asset versions");
             check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
             check(js.contains("window.visualViewport") && js.contains("pageshow") && js.contains("orientationchange"),"Visual viewport and session restore hooks");
             check(!js.contains("display=\"contents\"") && layout.contains(".xp #top{display:flex"),"Bounded Explorer content column");
@@ -76,13 +76,18 @@ public final class PortfolioTests {
             check(home.contains("The Recycle Bin is empty.</p>") && !home.contains("id=\"closed\"") && js.contains("\"0 objects\""),"Empty Recycle Bin shows zero objects");
             check(!js.contains("updateBin") && !js.contains("closed.add") && !js.contains("recover\""),"Closing a window cannot add a Recycle Bin entry");
             check(home.contains("id=\"scenery\" aria-hidden=\"true\"") && layout.contains("@keyframes twinkle") && layout.contains("@keyframes cross-sky"),"Decorative day and night motion");
-            check(js.contains("enterWindow(w,restoring,source)") && js.contains("leaveWindow(w,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
+            check(js.contains("enterWindow(explorer,restoring,source)") && js.contains("leaveWindow(explorer,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
             check(js.contains("prefers-reduced-motion") && js.contains("transitions.keys()") && layout.contains("[data-motion=off] *::before"),"Motion toggle covers scripts and decorative effects");
             check(js.contains("trail check") && js.contains("tap-ring") && layout.contains("@keyframes icon-spring"),"Cursor, touch and icon feedback");
+            check(count(js,"node(\"section\",\"window\")")==1 && count(js,"tasks.append(task)")==1 && !js.contains("tasks.append(w.task)"),"One shared Explorer and taskbar button");
+            check(home.contains("role=\"tablist\"") && js.contains("aria-selected") && js.contains("tabpanel") && js.contains("aria-controls"),"Folder tabs are labeled and selectable");
+            check(js.contains("function closeTab(") && js.contains("ArrowLeft") && js.contains("ArrowRight") && js.contains("function fitTabs("),"Keyboard controls and overflow handling");
+            check(home.contains("Selected QA work") && home.contains("class=\"feature-list\"") && home.contains("All 9 areas"),"Desktop links to selected QA examples");
+            check(count(home,"download=\"Priyam-Kumar-QA-Resume.pdf\"")==2 && home.contains("mailto:"+content.profile().email()),"Direct PDF and email actions");
             check(js.contains("contextmenu") && js.contains("function desktopMenu("),"Desktop shortcut menu");
             check(js.contains("signalDelay = 5000")&&js.contains("}],420)"),"Five-second rotation with transition");
             for(String view:List.of("top","about","toolkit","work","approach","profile","contact","help","bin")) {
-                check(home.contains("id=\""+view+"\" data-title=")&&home.contains("href=\"#"+view+"\""),"Desktop window with shortcut: "+view);
+                check(home.contains("id=\""+view+"\" data-title=")&&home.contains("href=\"#"+view+"\""),"Explorer folder with shortcut: "+view);
             }
             for(var c:content.cases()){
                 check(home.contains("href=\"#"+c.id()+"\"") && home.contains(Templates.html(c.evidence())),"Reachable practical example: "+c.id());

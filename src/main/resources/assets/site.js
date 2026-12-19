@@ -3,12 +3,11 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const root = document.documentElement, desk = $("#main"), tasks = $("#tasks");
-  const win = new Map();
   const narrow = matchMedia("(max-width:760px), (max-height:530px)");
   const labels = new Map(all("#main > [data-title]").map(s => [s.id,s.dataset.title]));
   const menu = $("#menu"), startMenu = $("#start-menu"), clock = $("#clock");
   const historyList = [], signalDelay = 5000;
-  let booting = true, index = -1, z = 1, active = null, gesture, lastMenu, timer, alertTimer, audio;
+  let booting = true, index = -1, gesture, lastMenu, timer, alertTimer, audio;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let motion=read("motion")==="on" || (read("motion")!=="off" && !reduced.matches);
   let sound=false, currentSlide=0;
@@ -81,11 +80,12 @@
     ],310,offset+i*34));
   }
   function showDesktop(){
-    if(!motion || active)return;
+    if(!motion || !frame.hidden)return;
     reveal(all("#shortcuts a"),35);
-    reveal(all(".signature > .ico,.signature strong,.signature .job,.signature .enter"),75);
+    reveal(all(".signature > .ico,.signature strong,.signature .job,.featured header"),75);
     animate($("#taskbar"),[{transform:"translateY(100%)"},{transform:"none"}],330);
     reveal([$("#display")],110);
+    reveal(all(".quick-contact a,.feature-list a"),145);
   }
   // The final bounds are always set by the regular desktop or phone layout.
   // Animate a transform back to those bounds without changing layout on every frame.
@@ -109,22 +109,23 @@
     }
     animate(w.el,[{opacity:.08,transform:from},{opacity:1,transform:"none"}],restoring?290:260);
     if(restoring)return;
-    const items=all(".tiles a,.case-card:not([hidden]),.tool-list a",w.view);
-    reveal(items.length?items:all(":scope > .intro,:scope > h2,:scope > .commands",w.view),50);
+    const items=all(".tiles a,.case-card:not([hidden]),.tool-list a",selected.view);
+    reveal(items.length?items:all(":scope > .intro,:scope > h2,:scope > .commands",selected.view),50);
     animate(w.task,[{opacity:.25,transform:"translateY(10px)"},{opacity:1,transform:"none"}]);
   }
   function leaveWindow(w,closing){
     const el=w.el;
     stopTransition(el);
-    const visible=motion && (!narrow.matches || w===active);
-    if(visible){
+    let effect;
+    if(motion){
       const target=closing?"translate(5%,5%) scale(.90)":fromRect(w.task.getBoundingClientRect(),el.getBoundingClientRect());
-      const effect=animate(el,[{opacity:1,transform:"none"},{opacity:0,transform:target}],closing?165:245,0,"both");
+      effect=animate(el,[{opacity:1,transform:"none"},{opacity:0,transform:target}],closing?165:245,0,"both");
       if(effect)el.classList.add("leaving");
     }
     // A departing window is immediately removed from navigation and hit testing.
     el.hidden=true;
     el.inert=true;
+    return effect;
   }
   function chime() {
     if(!sound) return;
@@ -139,160 +140,252 @@
   }
   all("[data-pic]").forEach(e => e.prepend(icon(e.dataset.pic)));
 
-  // Preserve the original documents and their link targets, even when opened offline.
+  // Each section keeps its original DOM, form state and scroll position.
+  // There is exactly one Explorer frame and one running task.
+  const views=new Map(), order=[];
+  const frame=node("section","window"), task=node("button");
+  const columns=$("#top .explorer"), folders=$("#folders");
+  const strip=$("#folder-tabs"), path=$("#path");
+  const bar=$("#chrome").content.firstElementChild.cloneNode(true);
+  const status=$("#statusbar").content.firstElementChild.cloneNode(true);
+  const explorer={el:frame,task,placed:false};
+  let selected=null;
+  frame.hidden=task.hidden=true;
+  frame.id="explorer-window"; frame.tabIndex=-1;
+  task.dataset.task="explorer"; task.setAttribute("aria-controls",frame.id);
+  tasks.append(task);
+  $("[data-pic]",status).prepend(icon("desktop"));
+  const tools=$(".toolbar");
+  tools.append($(".address"));
+  $("#top").append($(".home"));
+  frame.append(bar,$(".menu-row"),tools,$("#folder-strip"),columns,status);
+  desk.append(frame);
+  const destinations=["top","work","toolkit","approach","about","profile","contact","bin","help"];
+  const shortNames={
+    "automation-scripting":"Automation","crash-diagnostics":"Diagnostics",
+    "database-migrations":"Databases","desktop-regressions":"Desktop QA",
+    "licensing-notifications":"Licensing","live-meeting-workflows":"Meetings",
+    "memory-reliability":"Memory","release-validation":"Releases","video-streaming":"Streaming"
+  };
   for(const [id,title] of labels){
-    const view = document.getElementById(id);
-    const el = node("section","window"); el.hidden=true; el.tabIndex=-1;
-    el.setAttribute("aria-label",title); el.dataset.window=id;
-    const bar = $("#chrome").content.firstElementChild.cloneNode(true);
-    $(".caption",bar).append(icon(view.dataset.icon),node("span","",title));
-    const task = node("button"); task.hidden=true; task.dataset.task=id; task.title=title;
-    task.setAttribute("aria-label",title); task.append(icon(view.dataset.icon),node("span","",title));
-    const status = $("#statusbar").content.firstElementChild.cloneNode(true);
-    $("[data-pic]",status).prepend(icon("desktop"));
-    $("span",status).textContent = id==="top"?"6 objects":id==="work"?"9 practice areas":id==="bin"?"0 objects":title;
-    view.replaceWith(el);
-    el.append(bar);
-    if(id !== "top" && id !== "bin"){
-      const nav = node("div","child-nav");
-      nav.append(link("top","My Portfolio","pc"));
-      if(view.matches(".full-study")) nav.append(link("work","QA Expertise","expertise"));
-      else if(id!=="profile") nav.append(link("profile","My Résumé","resume"));
-      if(id!=="contact") nav.append(link("contact","Contact Me","mail"));
-      el.append(nav);
+    const view=document.getElementById(id);
+    view.hidden=true;
+    if(id!=="top")view.classList.add("document");
+    view.setAttribute("role","tabpanel");
+    view.tabIndex=id==="top"?-1:0;
+    const parent=view.matches(".full-study")?"work":"top";
+    if(!path.querySelector('option[value="'+id+'"]')){
+      const option=node("option","",parent==="work"?"QA Expertise / "+title:title);
+      option.value=id; path.append(option);
     }
-    if(id !== "top"){
-      view.classList.add("document"); view.tabIndex=0;
-    }
-    el.append(view,status); tasks.append(task);
-    win.set(id,{el,bar,view,status,task,id,placed:false});
+    const item=node("div","folder-item");
+    item.setAttribute("role","presentation");
+    const tab=node("button","folder-tab");
+    tab.id="tab-"+id;tab.title=title;tab.dataset.folder=id;
+    tab.setAttribute("role","tab");
+    tab.setAttribute("aria-controls",id);
+    tab.setAttribute("aria-label",title);
+    tab.append(icon(view.dataset.icon),node("span","",shortNames[id]||title));
+    const close=node("button","tab-close","×");
+    close.dataset.remove=id;close.title="Close "+title+" tab";
+    close.setAttribute("aria-label",close.title);
+    item.append(tab,close);
+    columns.append(view);
+    views.set(id,{id,title,view,tab,item,close,parent,side:id==="top"});
   }
-  function clamp(n,low,high){ return Math.max(low,Math.min(high,n)); }
-  function place(w, reset=false) {
+  function folderLink(id){
+    const a=link(id,labels.get(id),views.get(id).view.dataset.icon);
+    a.className="folder-link";return a;
+  }
+  $("#section-list div").append(...destinations.slice(0,7).map(folderLink));
+  function clamp(n,low,high){return Math.max(low,Math.min(high,n));}
+  function place(w,reset=false){
     const el=w.el;
-    // Mobile windows are constrained by CSS on all four sides. A measurement taken
-    // before a browser toolbar settles must never become a permanent pixel offset.
+    // CSS owns the entire phone layout, including the visual viewport safe areas.
     if(narrow.matches){
       for(const prop of ["left","top","width","height"])el.style.removeProperty(prop);
-      w.placed=false;
-      return;
+      w.placed=false;return;
     }
-    if(el.classList.contains("max")) return;
-    const W=desk.clientWidth, H=desk.clientHeight;
-    const home=w.id==="top", fresh=reset||!w.placed;
-    const delta=(Array.from(labels.keys()).indexOf(w.id)%4)*15;
-    const preferredWidth=home?clamp(W*.67,878,1000):w.id==="work"?811:732;
-    const preferredHeight=home?clamp(H*.82,H<641?521:588,675):w.id==="work"?clamp(H*.87,610,678):w.id==="bin"?285:w.id==="contact"?478:585;
-    const width=Math.min(W-24,fresh?(w.id==="bin"?472:preferredWidth):el.offsetWidth,home&&W>=990?W-216:W);
-    const height=Math.min(H-24,fresh?preferredHeight:el.offsetHeight);
-    const left=fresh?(W-width)/2+(home?0:delta+5):el.offsetLeft;
-    const top=fresh?(H-height)/2+(home?0:delta-9):el.offsetTop;
+    const W=desk.clientWidth,H=desk.clientHeight;
+    if(el.classList.contains("max")){w.placed=false;return;}
+    const fresh=reset||!w.placed;
+    const width=Math.min(W-24,fresh?clamp(W*.69,890,1040):el.offsetWidth,W>=990?W-216:W);
+    const height=Math.min(H-24,fresh?clamp(H*.85,599,700):el.offsetHeight);
+    const left=fresh?(W-width)/2:el.offsetLeft;
+    const top=fresh?(H-height)/2:el.offsetTop;
     Object.assign(el.style,{width:Math.round(width)+"px",height:Math.round(height)+"px",
       left:Math.round(clamp(left,0,W-width))+"px",top:Math.round(clamp(top,0,H-height))+"px"});
     w.placed=true;
   }
   function syncPanes(){
-    const home=win.get("top");
-    if(home.el.hidden)return;
-    const small=home.el.clientWidth<=690;
-    const side=$("#folders");
-    if(!small)side.classList.remove("mobile-visible");
-    $("[data-action=folders]").setAttribute("aria-pressed",small?side.classList.contains("mobile-visible"):!side.hidden);
+    if(!selected||frame.hidden)return;
+    const small=frame.clientWidth-6<=690;
+    if(!small)folders.classList.remove("mobile-visible");
+    folders.hidden=!small&&!selected.side;
+    $("#section-list").hidden=selected.id==="top";
+    $("[data-action=folders]").setAttribute("aria-pressed",small?folders.classList.contains("mobile-visible"):!folders.hidden);
   }
-  function updateTasks() {
-    const only=active?.id;
-    win.forEach(w=>{
-      const top=w.id===only;
-      w.task.classList.toggle("active",top); w.el.classList.toggle("active",top);
-      w.task.setAttribute("aria-pressed",String(top));
-      w.el.inert=w.el.hidden||(narrow.matches&&!top);
-      w.el.classList.toggle("printing",top);
-    });
-    $("#surface").classList.toggle("busy",!!active);
-    $("#shortcuts").inert=!!active&&narrow.matches;
-    $("#display").inert=!!active&&narrow.matches;
+  function toggleFolders(){
+    if(!selected)return;
+    if(frame.clientWidth-6<=690)folders.classList.toggle("mobile-visible");
+    else selected.side=!selected.side;
+    syncPanes();
+  }
+  function fitTabs(revealCurrent=true){
+    if(frame.hidden||!selected)return;
+    const overflow=strip.scrollWidth>strip.clientWidth+1;
+    const left=$("[data-action=scroll-left]"),right=$("[data-action=scroll-right]");
+    // Test against the full strip width, including space occupied by visible arrows.
+    const need=overflow && strip.scrollWidth>strip.clientWidth+left.offsetWidth+right.offsetWidth+1;
+    left.hidden=right.hidden=!need;
+    if(revealCurrent){
+      const start=selected.item.offsetLeft,end=start+selected.item.offsetWidth;
+      if(start<strip.scrollLeft)strip.scrollLeft=start;
+      else if(end>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=end-strip.clientWidth;
+    }
+    left.disabled=strip.scrollLeft<=1;
+    right.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+  }
+  strip.addEventListener("scroll",()=>fitTabs(false),{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(()=>{syncPanes();fitTabs();}).observe(frame);
+  function updateTasks(){
+    const visible=!frame.hidden;
+    for(const el of [frame,task])el.classList.toggle("active",visible);
+    frame.classList.toggle("printing",visible);
+    task.setAttribute("aria-pressed",String(visible));
+    $("#surface").classList.toggle("busy",visible);
+    $("#surface").inert=visible&&narrow.matches;
     $("[data-action=back]").disabled=index<=0;
     $("[data-action=forward]").disabled=index>=historyList.length-1;
-    syncPanes();
+    syncPanes();fitTabs();
   }
   function address(id){
     if(booting)return;
-    const dest=document.body.dataset.initial==="desktop"&&(!id||id==="top")
+    const initial=document.body.dataset.initial;
+    const dest=initial==="desktop"&&(!id||id==="top")
       ?location.pathname+location.search:"#"+(id||"desktop");
-    if(location.hash===dest||(!location.hash && id===document.body.dataset.initial))return;
-    try { window.history.replaceState(null,"",dest); } catch {}
+    if(location.hash===dest||(!location.hash && id===initial))return;
+    try{window.history.replaceState(null,"",dest);}catch{}
   }
-  function raise(w,remember=true,focus=false){
-    if(active!==w){ w.el.style.zIndex=String(++z); active=w; }
-    if(remember && historyList[index]!==w.id){
-      historyList.splice(++index); historyList.push(w.id);
+  function setStatus(){
+    if(!selected)return;
+    const {id,title}=selected;
+    $("span",status).textContent=id==="top"?"6 objects":id==="work"?$("#results").textContent:id==="bin"?"0 objects":title;
+  }
+  function selectTab(next,entering){
+    const prior=selected;
+    const isNew=!next.item.isConnected;
+    if(isNew){
+      order.push(next.id);strip.append(next.item);
+      next.view.setAttribute("aria-labelledby",next.tab.id);
     }
-    address(w.id); updateTasks();
-    if(focus) w.el.focus({preventScroll:true});
-    const bounds=w.task.getBoundingClientRect(),area=tasks.getBoundingClientRect();
-    if(bounds.right>area.right)tasks.scrollLeft+=bounds.right-area.right;
-    if(bounds.left<area.left)tasks.scrollLeft-=area.left-bounds.left;
+    if(prior && prior!==next){
+      prior.view.hidden=true;
+      prior.item.classList.remove("current");
+      prior.tab.setAttribute("aria-selected","false");
+      prior.close.tabIndex=prior.tab.tabIndex=-1;
+    }
+    selected=next;
+    const {view,tab,item,id,title}=next;
+    view.hidden=false;
+    if(isNew){
+      (id==="top"?$(".home",view):view).scrollTop=0;
+      if(id==="work"){
+        $("#query").value="";$("#category").selectedIndex=0;find();
+      }
+    }
+    item.classList.add("current");
+    tab.setAttribute("aria-selected","true");
+    tab.tabIndex=next.close.tabIndex=0;
+    path.value=id;
+    const up=$("[data-action=up]");
+    up.title=id==="top"?"Up to Desktop":"Up to "+labels.get(next.parent);
+    up.setAttribute("aria-label",up.title);
+    task.title=title;task.setAttribute("aria-label",title);
+    frame.setAttribute("aria-label",title);
+    for(const label of [$(".caption",bar),task])label.replaceChildren(icon(view.dataset.icon),node("span","",title));
+    setStatus();
+    if(entering||prior===next)return;
+    const direction=prior&&order.indexOf(prior.id)>order.indexOf(id)?-1:1;
+    animate(view,[{opacity:.45,transform:"translateX("+direction*14+"px)"},{opacity:1,transform:"none"}],210);
+    if(isNew)animate(item,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],190);
   }
   function openView(id,remember=true,focus=true,source=null){
-    const w=win.get(id);
-    if(!w)return;
+    const next=views.get(id);
+    if(!next)return;
     dismiss();
-    $("#folders").classList.remove("mobile-visible");
-    const restoring=w.el.hidden&&!w.task.hidden;
-    stopTransition(w.el);
-    if(w.task.hidden){ tasks.append(w.task); w.task.hidden=false; }
-    const entering=w.el.hidden; w.el.hidden=false;
-    if(entering)place(w);
-    raise(w,remember,focus);
-    if(entering) {
-      enterWindow(w,restoring,source);
+    folders.classList.remove("mobile-visible");
+    const entering=frame.hidden,restoring=entering&&!task.hidden;
+    if(entering)stopTransition(frame);
+    if(task.hidden)clearTabs();
+    frame.hidden=task.hidden=frame.inert=false;
+    if(entering)place(explorer);
+    selectTab(next,entering);
+    if(remember && historyList[index]!==id){
+      historyList.splice(++index);historyList.push(id);
+    }
+    address(id);updateTasks();
+    if(focus)next.tab.focus({preventScroll:true});
+    if(entering){
+      enterWindow(explorer,restoring,source);
       if(focus)chime();
     }
   }
-  function topVisible(){
-    return [...win.values()].filter(w=>!w.el.hidden).sort((a,b)=>Number(b.el.style.zIndex)-Number(a.el.style.zIndex))[0];
-  }
-  function hide(w,close=false){
-    if(!w)return;
-    leaveWindow(w,close);
-    if(close) {
-      w.task.hidden=true;w.placed=false;
+  function clearTabs(){
+    for(const id of order){
+      const entry=views.get(id);
+      entry.view.hidden=true;
+      entry.view.removeAttribute("aria-labelledby");
+      entry.item.remove();entry.item.classList.remove("current");
     }
-    const next=topVisible();
-    if(next)raise(next,true,true);
-    else {active=null;updateTasks();address(null);$("#start").focus({preventScroll:true});}
+    order.length=historyList.length=0;index=-1;selected=null;
   }
-  let savedDesktop=[];
+  function closeTab(id){
+    const position=order.indexOf(id);
+    if(position<0)return;
+    if(order.length===1){hideExplorer(true);return;}
+    const entry=views.get(id);
+    order.splice(position,1);entry.item.remove();
+    entry.view.removeAttribute("aria-labelledby");
+    // A closed tab should never reappear just because Back was pressed.
+    for(let i=0;i<historyList.length;){
+      if(historyList[i]===id || (i>0&&historyList[i]===historyList[i-1])){
+        historyList.splice(i,1);
+        if(i<=index)index--;
+      }else i++;
+    }
+    if(selected===entry)openView(order[Math.min(position,order.length-1)]);
+    else {updateTasks();selected.tab.focus({preventScroll:true});}
+  }
+  function hideExplorer(close=false){
+    if(frame.hidden)return;
+    dismiss();gesture=null;
+    const leaving=leaveWindow(explorer,close);
+    if(close){
+      task.hidden=true;explorer.placed=false;
+      const cleanup=()=>{if(task.hidden)clearTabs();};
+      if(leaving)leaving.finished.then(cleanup,cleanup);
+      else cleanup();
+    }
+    updateTasks();address(null);
+    (close?$("#start"):task).focus({preventScroll:true});
+  }
   function desktop(){
-    const visible=[...win.values()].filter(w=>!w.el.hidden).sort((a,b)=>+a.el.style.zIndex - +b.el.style.zIndex);
-    if(visible.length){
-      savedDesktop=visible.map(w=>w.id);
-      visible.forEach(w=>leaveWindow(w,false));active=null;address(null);updateTasks();
-      $("#shortcuts a").focus({preventScroll:true});
-    } else {
-      const toRestore=savedDesktop.filter(id=>!win.get(id).task.hidden);
-      if(!toRestore.length){
-        notice("Select a desktop icon to open a window.");
-        return;
-      }
-      toRestore.forEach(id=>openView(id,true,false));
-    }
+    if(!frame.hidden)hideExplorer();
+    else if(!task.hidden&&selected)openView(selected.id,false);
+    else notice("Select a desktop icon to open a folder.");
   }
   function maximize(w){
+    if(frame.hidden)return;
     stopTransition(w.el);
     const before=w.el.getBoundingClientRect();
     const max=w.el.classList.toggle("max");
     const b=$("[data-action=max]",w.el);
-    b.title=max?"Restore":"Maximize"; b.setAttribute("aria-label",b.title);
-    if(!max)place(w);syncPanes();
+    b.title=max?"Restore":"Maximize";b.setAttribute("aria-label",b.title);
+    if(!max)place(w);
+    syncPanes();fitTabs();
     const after=w.el.getBoundingClientRect();
     animate(w.el,[{transform:fromRect(before,after)},{transform:"none"}],260);
-  }
-  function toggleFolders(){
-    const side=$("#folders");
-    if(win.get("top").el.clientWidth<=690){side.hidden=false;side.classList.toggle("mobile-visible");}
-    else side.hidden=!side.hidden;
-    syncPanes();
   }
   // Some mobile browsers resize only the visual viewport when their controls
   // or keyboard appear. Respect pinch zoom instead of chasing its dimensions.
@@ -317,21 +410,18 @@
   function resize(){
     fitViewport();queueFit();
     gesture=null;
-    for(const w of win.values()){
-      stopTransition(w.el);w.placed=false;if(!w.el.hidden)place(w,true);
-    }
+    stopTransition(frame);
+    if(!frame.hidden)place(explorer,true);
     dismiss();updateTasks();
   }
   window.addEventListener("resize",resize);
   document.addEventListener("dblclick",e=>{
-    if(e.target.closest(".bar")&&!e.target.closest("button"))maximize(active);
+    if(e.target.closest(".bar")&&!e.target.closest("button"))maximize(explorer);
   });
   document.addEventListener("pointerdown",e=>{
     if(!e.target.closest(".popup,[data-menu],#start,[data-action=clock]"))dismiss();
     const el=e.target.closest(".window");
     if(!el)return;
-    const w=win.get(el.dataset.window);
-    if(w!==active)raise(w);
     if(!e.target.closest("#folders,[data-action=folders]")){$("#folders").classList.remove("mobile-visible");syncPanes();}
     const handle=e.target.closest(".bar,.grip");
     if(!handle||narrow.matches||el.classList.contains("max")||e.button!==0||e.target.closest("button"))return;
@@ -354,21 +444,25 @@
     }
   });
   for(const event of ["pointerup","pointercancel","lostpointercapture"])document.addEventListener(event,()=>gesture=null);
-  document.addEventListener("focusin",e=>{
-    const el=e.target.closest(".window");
-    if(el&&!el.hidden&&el!==active?.el)raise(win.get(el.dataset.window));
+  strip.addEventListener("keydown",e=>{
+    const tab=e.target.closest("[data-folder]");
+    if(!tab || e.ctrlKey || e.altKey || e.metaKey)return;
+    const i=order.indexOf(tab.dataset.folder);
+    if(e.key==="Delete"){e.preventDefault();closeTab(tab.dataset.folder);return;}
+    const next={ArrowLeft:(i+order.length-1)%order.length,ArrowRight:(i+1)%order.length,Home:0,End:order.length-1}[e.key];
+    if(Number.isInteger(next)){e.preventDefault();openView(order[next]);}
   });
   function find(){
     const q=$("#query").value.trim().toLowerCase(), c=$("#category").value;
     let count=0;
     for(const card of all("[data-case]")){
-      const doc=win.get(card.dataset.case).view;
+      const doc=views.get(card.dataset.case).view;
       card.hidden=!!((c&&!card.dataset.category.split(" ").includes(c))||!doc.textContent.toLowerCase().includes(q));
       if(!card.hidden)count++;
     }
     const result=count+" practice area"+(count===1?"":"s");
     $("#results").textContent=result;
-    $("span",win.get("work").status).textContent=result;
+    if(selected?.id==="work")setStatus();
     $("#empty").hidden=count>0;
   }
   $("#finder").addEventListener("input",find);
@@ -381,7 +475,7 @@
     clearTimeout(timer);currentSlide=n;
     all("[data-slide]").forEach((el,i)=>{
       el.hidden=i!==n;
-      if(i===n && !win.get("top").el.hidden)
+      if(i===n && !frame.hidden&&!folders.hidden)
         animate(el,[{opacity:0,transform:"translateX(8px)"},{opacity:1,transform:"none"}],420);
     });
     all("[data-signal-tab]").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
@@ -475,7 +569,7 @@
     menu.firstElementChild.focus({preventScroll:true});
   }
   document.addEventListener("contextmenu",e=>{
-    if(!e.target.matches("body,#surface,#shortcuts,#gadgets"))return;
+    if(!e.target.matches("body,#surface,#shortcuts,#gadgets,.showcase"))return;
     e.preventDefault();
     desktopMenu(e.clientX,e.clientY);
   });
@@ -486,9 +580,12 @@
     timepiece.setAttribute("aria-expanded","false");
   }
   function showMenu(b){
+    // Use the final window position even if the user opens a menu mid-animation.
+    stopTransition(frame);
     const rect=b.getBoundingClientRect();
     const options={
-      File:[link("profile"),action("print","Print résumé…"),link("contact"),action("close","Close")],
+      File:[link("profile"),action("print","Print résumé…"),link("contact"),node("hr"),action("close-tab","Close tab"),action("close","Close window")],
+      NewTab:destinations.map(folderLink),
       Edit:[action("copy","Copy email address"),action("search","Find a skill…")],
       View:[action("icons","Large icons"),action("list","List"),action("folders","Toggle folders"),action("show","Show Desktop")],
       Views:[action("icons","Large icons"),action("list","List")],
@@ -540,14 +637,20 @@
       case "theme":setTheme(root.dataset.theme!=="dark");store("desktop-theme",root.dataset.theme);break;
       case "motion":setMotion(!motion);store("motion",root.dataset.motion);break;
       case "folders":toggleFolders();break;
-      case "list":case "icons":$(".home").classList.toggle("list-view",id==="list");break;
+      case "list":case "icons":
+        if(selected?.id!=="top")openView("top");
+        $(".home").classList.toggle("list-view",id==="list");break;
       case "show":desktop();break;
-      case "close":hide(active,true);break;
-      case "min":hide(active);break;
-      case "max":maximize(active);break;
+      case "close":hideExplorer(true);break;
+      case "close-tab":closeTab(selected.id);break;
+      case "up":if(selected.id==="top")desktop();else openView(selected.parent);break;
+      case "scroll-left":case "scroll-right":
+        strip.scrollBy({left:(id==="scroll-left"?-1:1)*Math.max(112,strip.clientWidth*.65),behavior:motion?"smooth":"auto"});break;
+      case "min":hideExplorer();break;
+      case "max":maximize(explorer);break;
       case "back":if(index>0)openView(historyList[--index],false);break;
       case "forward":if(index+1<historyList.length)openView(historyList[++index],false);break;
-      case "go":openView($("#path").value);$("#path").value="top";break;
+      case "go":openView(path.value);break;
       case "search":openView("work");$("#query").focus();$("#query").select();break;
       case "copy":copyEmail();break;
       case "print":openView("profile");window.print();break;
@@ -558,16 +661,17 @@
     if(!b)return;
     if(b.dataset.task){
       dismiss();
-      const w=win.get(b.dataset.task);
-      if(active===w)hide(w);else openView(w.id);
-    } else if(b.dataset.menu){
+      desktop();
+    } else if(b.dataset.folder)openView(b.dataset.folder);
+    else if(b.dataset.remove)closeTab(b.dataset.remove);
+    else if(b.dataset.menu){
       const already=lastMenu===b;dismiss();if(!already)showMenu(b);
     } else if(b.dataset.action)doAction(b.dataset.action,b);
     else if(b.dataset.signalTab)slide(all("[data-signal-tab]").indexOf(b));
     else if(b.matches("a")){
       dismiss();
       if(b.getAttribute("href").startsWith("#")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
-        const id=b.hash.slice(1);if(!win.has(id))return;
+        const id=b.hash.slice(1);if(!views.has(id))return;
         e.preventDefault();openView(id,true,true,b.getBoundingClientRect());
       }
     }
@@ -578,7 +682,8 @@
       else if(!startMenu.hidden){dismiss();$("#start").focus();}
       else if(!$("#calendar").hidden)dismiss();
       else if(e.target===$("#query")&&$("#query").value)return;
-      else if(active)hide(active,true);
+      else if(folders.classList.contains("mobile-visible")){folders.classList.remove("mobile-visible");syncPanes();}
+      else if(!frame.hidden)closeTab(selected.id);
     }
     if(e.altKey&&e.key==="F3"){e.preventDefault();doAction("search");}
     const list=e.target.closest("#menu,#start-menu");
@@ -590,12 +695,13 @@
   function route(){
     const raw=location.hash.slice(1)||document.body.dataset.initial;
     const id=({skills:"toolkit",process:"approach",experience:"about",main:"top"})[raw]||raw;
-    if(id==="desktop"||(!win.has(id)&&document.body.dataset.initial==="desktop")){
-      if(active)desktop();else updateTasks();
+    if(id==="desktop"||(!views.has(id)&&document.body.dataset.initial==="desktop")){
+      if(!frame.hidden)desktop();else updateTasks();
       return;
     }
-    openView(win.has(id)?id:document.body.dataset.initial,true,false);
+    openView(views.has(id)?id:document.body.dataset.initial,true,false);
   }
+  path.addEventListener("change",()=>openView(path.value));
   window.addEventListener("hashchange",route);
   const sky=$("#scenery");
   function populateSky(){

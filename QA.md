@@ -14,7 +14,13 @@ The tests cover all nine QA records, templates, local links, asset integrity, de
 6. With motion enabled, watch the shortcuts appear in sequence, hover over an icon, and move the mouse across the desktop. Check that the check marks fade and a tap ripple finishes when you lift your finger.
 7. Minimize to the taskbar, restore, maximize, and close. Repeat quickly. There should be no stuck or duplicate windows.
 8. Select **Start → Pause motion**. Open a folder and switch themes. Check that the wallpaper, cursor trail, window effects and automatic Testing Lens rotation have stopped. Select **Start → Enable motion** to resume.
+9. Open My Portfolio, QA Expertise and a case study. Expect three tabs in one Explorer window and one taskbar button. Check that opening a folder again selects its existing tab. Use + to choose a fourth folder.
+10. Switch tabs while a search is active and while reading a long example. Check that both the filter and the reading position survive switching. Closing and reopening a tab should reset its view.
+11. Check the active tab, a background tab, and the last tab with the individual × buttons. Use the red × to close the whole Explorer window.
+12. Check the featured examples, email address and one-page résumé link on the desktop.
 
-## Animation verification
+## Explorer and desktop verification
 
-A browser run covered 23 checks at each of 320×568, 393×672, 844×390 and 1280×720. All 92 passed, including the startup sequence, window transitions, rapid clicks, theme changes, calendar, motion toggle, pointer feedback and empty Recycle Bin. Phone dimensions and touch events were simulated in Chromium. Physical iPhone testing remains unverified.
+The browser run covered 42 checks per layout at 320×568, 375×812, 393×672, 844×390, 768×1024, 1024×768, 1280×720 and 1366×650. All 336 passed. The checks included tab reuse, search and scroll state, keyboard control, the folder picker, tab overflow, taskbar restore, the empty bin, rapid opening and closing, and switching motion off and on. Phone and tablet dimensions were simulated in Chromium. A physical iPhone was not used.
+
+The PDF was rendered for visual review. Its six links were checked against the public email, LinkedIn, portfolio address and three case study targets. The download is a separate, static one-page résumé.
