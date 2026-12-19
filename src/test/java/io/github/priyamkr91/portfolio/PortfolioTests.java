@@ -62,7 +62,7 @@ public final class PortfolioTests {
             String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
             check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
-            check(home.contains("assets/style.css?v=xp10") && home.contains("assets/site.js?v=xp10"),"Current stylesheet and script versions");
+            check(home.contains("assets/style.css?v=xp11") && home.contains("assets/site.js?v=xp10"),"Current stylesheet and script versions");
             check(layout.contains("#folders.mobile-visible ~ [role=tabpanel]") && layout.contains("inset:0;width:auto") && js.contains("selected.view.inert=cover"),"Narrow Folders view covers the whole reading area and blocks the underlying page");
             check(home.contains("data-action=\"done-folders\"") && home.contains("aria-controls=\"folders\"") && js.contains("foldersButton.focus(") && js.contains("if(foldersCoverPage())toggleFolders();else navigate(-1)"),"Done and Back return from mobile Folders without navigating the active tab");
             check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
@@ -111,6 +111,8 @@ public final class PortfolioTests {
             check(Files.isRegularFile(output.resolve(".nojekyll")),"GitHub Pages static output marker");
             for(String page:PortfolioBuilder.PAGES) {
                 String generated=Files.readString(output.resolve(page+".html"));
+                String startMenu=generated.substring(generated.indexOf("id=\"start-menu\""),generated.indexOf("class=\"start-grid\""));
+                check(count(startMenu,"src=\"assets/start-portrait.jpg\"")==1 && !startMenu.contains("data-pic=\"person\""),"Start menu uses the profile photo: "+page);
                 check(generated.equals(builder.page(page)),"Deterministic page: "+page);
                 check(generated.contains("<link rel=\"canonical\" href=\""+builder.pageUrl(page)+"\">"),"Unique canonical URL: "+page);
             }

@@ -101,15 +101,20 @@ PASS: Published asset matches source: site.js
 PASS: Published asset matches source: favicon.svg
 PASS: Published asset matches source: meadow.webp
 PASS: Published asset matches source: computer.webp
+PASS: Published asset matches source: start-portrait.jpg
 PASS: Published asset matches source: Priyam-Kumar-QA-Resume.pdf
 PASS: Résumé points to requested URL
 PASS: GitHub Pages static output marker
+PASS: Start menu uses the profile photo: index
 PASS: Deterministic page: index
 PASS: Unique canonical URL: index
+PASS: Start menu uses the profile photo: case-studies
 PASS: Deterministic page: case-studies
 PASS: Unique canonical URL: case-studies
+PASS: Start menu uses the profile photo: profile
 PASS: Deterministic page: profile
 PASS: Unique canonical URL: profile
+PASS: Start menu uses the profile photo: 404
 PASS: Deterministic page: 404
 PASS: Unique canonical URL: 404
 PASS: Nested error pages load the XP site assets
@@ -121,5 +126,5 @@ PASS: Editing role safely changes portfolio introduction
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 122
-Generated 9 expertise areas, 4 pages and 6 assets in docs/
+Java checks passed: 127
+Generated 9 expertise areas, 4 pages and 7 assets in docs/
