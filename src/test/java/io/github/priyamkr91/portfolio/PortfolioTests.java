@@ -62,7 +62,7 @@ public final class PortfolioTests {
             String layout=Files.readString(output.resolve("assets/style.css"));
             String js=Files.readString(output.resolve("assets/site.js"));
             check(layout.contains("@container (max-width:690px)")&&layout.contains("@media print"),"Responsive window and print styles");
-            check(home.contains("assets/style.css?v=xp8") && home.contains("assets/site.js?v=xp8"),"Current stylesheet and script versions");
+            check(home.contains("assets/style.css?v=xp9") && home.contains("assets/site.js?v=xp9"),"Current stylesheet and script versions");
             check(layout.contains(".window:not(.max){inset:5px") && layout.contains("safe-area-inset-bottom") && layout.contains("safe-area-inset-top"),"Phone windows bounded by safe area and taskbar");
             check(js.contains("window.visualViewport") && js.contains("pageshow") && js.contains("orientationchange"),"Visual viewport and session restore hooks");
             check(!js.contains("display=\"contents\"") && layout.contains(".xp #top{display:flex"),"Bounded Explorer content column");
@@ -82,6 +82,9 @@ public final class PortfolioTests {
             check(home.contains("id=\"scenery\" aria-hidden=\"true\"") && layout.contains("@keyframes twinkle") && layout.contains("@keyframes cross-sky"),"Decorative day and night motion");
             check(js.contains("enterWindow(explorer,restoring,origin)") && js.contains("leaveWindow(explorer,close)") && js.contains("fromRect(before,after)"),"Window movement and taskbar transitions");
             check(js.contains("prefers-reduced-motion") && js.contains("transitions.keys()") && layout.contains("[data-motion=off] *::before"),"Motion toggle covers scripts and decorative effects");
+            check(js.contains("launchTransform(source,rect)") && js.contains("launchTransform(w.origin,bounds)") && layout.contains(".busy:not(.launching)"),"Explorer grows from a shortcut and closes towards it");
+            check(js.contains("revealPanel(") && js.contains("settleTabs(") && layout.contains("@keyframes tab-line"),"Panel entrances and sliding folder tabs");
+            check(layout.contains("@keyframes button-gloss") && layout.contains("@keyframes paper-drop") && layout.contains("@keyframes send-mail") && js.contains("--light-x"),"Interactive highlights and distinct action buttons");
             check(js.contains("trail check") && js.contains("tap-ring") && layout.contains("@keyframes icon-spring"),"Cursor, touch and icon feedback");
             check(count(js,"node(\"section\",\"window\")")==1 && count(js,"tasks.append(task)")==1 && !js.contains("tasks.append(w.task)"),"One shared Explorer and taskbar button");
             check(home.contains("role=\"tablist\"") && js.contains("aria-selected") && js.contains("tabpanel") && js.contains("aria-controls"),"Folder tabs are labeled and selectable");

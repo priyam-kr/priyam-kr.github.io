@@ -11,7 +11,7 @@ The tests cover all nine QA records, templates, local links, asset integrity, de
 3. Use the clock to browse the calendar. Try the light theme and change it back.
 4. Open the résumé and case studies directly. Search for ANTS and check the diagnostics entry.
 5. Test in portrait and landscape. Desktop shortcuts should remain reachable, and open windows should fit above the taskbar.
-6. With motion enabled, watch the shortcuts appear in sequence, hover over an icon, and move the mouse across the desktop. Check that the check marks fade and a tap ripple finishes when you lift your finger.
+6. With motion enabled, watch the shortcuts appear in sequence, hover over an icon, and move the mouse across the desktop. Check that the marks fade, the highlight tracks the pointer and the ripple fades after tapping. Hover over the résumé and email actions to see their different icon movements.
 7. Minimize to the taskbar, restore, maximize, and close. Repeat quickly. There should be no stuck or duplicate windows.
 8. Select **Start → Pause motion**. Open a folder and switch themes. Check that the wallpaper, cursor trail, window effects and automatic Testing Lens rotation have stopped. Select **Start → Enable motion** to resume.
 9. Open My Portfolio, QA Expertise and a case study. Expect two tabs in one maximized Explorer window and one taskbar button. Use Back and Forward within QA Expertise. Choose My Résumé from + and confirm that the third tab appears beside the active tab. Check that reopening an existing folder does not duplicate it.
@@ -24,3 +24,7 @@ The tests cover all nine QA records, templates, local links, asset integrity, de
 All 141 browser checks passed at 320×568, 393×672, 844×390 and 1280×720 in Chromium. Checks covered the initial desktop, maximized windows, the folder picker, related examples, independent histories, search and scroll position, closing and reopening Explorer, the empty bin and the résumé layout. Phone dimensions were simulated. A physical iPhone was not used.
 
 The one-page PDF was rendered for visual review. The public résumé text and links were compared with the four generated pages. Email, LinkedIn and the current portfolio address are linked. Both download buttons use the same PDF.
+
+## Interaction animation checks
+
+The animation run passed 104 checks across the same four simulated layouts. It covered shortcut launch position, opening and closing, content entrances, tab movement, history, the folder pane, rapid close and reopen, minimizing, restoring, the Start menu, theme switching and pausing and resuming motion. All 141 navigation checks passed again. Mouse checks in the desktop preview covered shortcut highlights, a résumé button, a featured example and an expertise card.

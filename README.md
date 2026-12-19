@@ -13,7 +13,7 @@ Java reads the profile and expertise records, validates them, and generates the 
 - Nine QA practice areas, including Automation & Scripting (AutoIt v3, Batch scripting and PowerShell) and Windows diagnostics (ProcDump, WinDbg, UMDH, GFlags and ANTS Memory Profiler), supporting case studies and a printable résumé.
 - A dark desktop with nine shortcuts, a working Start menu, a clock and a calendar. Explorer opens maximized. Related examples stay in their folder tab. Other folders open beside the active tab. Each tab keeps its own Back and Forward history. The + button opens a folder picker. The red close button returns to the desktop. The Recycle Bin stays empty.
 - Three featured cases on the desktop, a direct email link and a [one-page PDF résumé](docs/assets/Priyam-Kumar-QA-Resume.pdf).
-- A light theme, a QA cursor, motion controls and a layout that fits the available space on phones.
+- A light theme, a QA cursor and a layout that fits the available space on phones. Explorer grows from the selected shortcut. Hover over icons and buttons for highlights or use the keyboard to see focus feedback. Choose **Start → Pause motion** or **Enable motion** to change the setting. The site respects the device’s reduced motion preference until you make a choice.
 - Direct links to the [résumé](https://priyam-kr.github.io/profile.html) and [QA expertise](https://priyam-kr.github.io/case-studies.html).
 - An animated Testing Lens that cycles through data, live media and diagnostics approximately every five seconds.
 - Search and category filtering to find relevant experience quickly.

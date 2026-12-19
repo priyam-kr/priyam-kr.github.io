@@ -350,7 +350,8 @@ hr{border:none;border-top:1px solid var(--stripe);margin:4px 7px}
 
 /* Desktop and gadgets. Small displays get their own scrollable desktop,
    independent of the bounded windows and the always-visible taskbar. */
-html:not(.xp) #surface,.busy :is(.showcase,#gadgets){display:none}
+html:not(.xp) #surface{display:none}
+#surface.busy:not(.launching) :is(.showcase,#gadgets){visibility:hidden}
 #surface{
  position:absolute;inset:var(--top-safe,0px) var(--right-safe,0px) var(--bar) var(--left-safe,0px);
  display:grid;grid-template-columns:218px minmax(0,1fr) clamp(250px,22vw,310px);
@@ -425,7 +426,7 @@ html:not(.xp) #surface,.busy :is(.showcase,#gadgets){display:none}
 }
 @media(max-width:760px),(max-height:530px){
  #surface #display{width:78px;right:2px;top:5px;--size:26px;font-size:12px}
- #surface.busy{visibility:hidden}
+ #surface.busy:not(.launching){visibility:hidden}
 }
 @media (max-width:740px),(max-height:530px) {
  #surface,#surface.plain{
@@ -577,9 +578,9 @@ html:not(.xp) #surface,.busy :is(.showcase,#gadgets){display:none}
 }
 @keyframes icon-spring{
  0%{transform:none}
- 36%{transform:translateY(-6px) rotate(-7deg) scale(1.13)}
- 70%{transform:translateY(-1px) rotate(3deg) scale(1.04)}
- 100%{transform:translateY(-3px) scale(1.08)}
+ 36%{transform:translateY(-9px) rotate(-9deg) scale(1.24)}
+ 70%{transform:translateY(-2px) rotate(4deg) scale(1.06)}
+ 100%{transform:translateY(-4px) scale(1.14)}
 }
 :is(#shortcuts,.tiles,.cases) a:active,.xp-btn:active,#start:active,#tasks button:active,.bar button:active{scale:.94}
 #display:hover .ico{transform:rotate(24deg) scale(1.13)}
@@ -597,8 +598,8 @@ html:not(.xp) #surface,.busy :is(.showcase,#gadgets){display:none}
 }
 .trail.check:after{content:"";position:absolute;left:3px;top:3px;width:6px;height:3px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 @keyframes trace{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:translateY(8px) scale(.24)}}
-.tap-ring{width:46px;height:46px;margin:-23px;border:2px solid white;box-shadow:0 0 7px #52d4ff,inset 0 0 5px #31bfff;animation:tap .38s ease-out forwards}
-@keyframes tap{from{opacity:1;transform:scale(.12)}to{opacity:0;transform:scale(1.2)}}
+.tap-ring{width:46px;height:46px;margin:-23px;border:2px solid white;box-shadow:0 0 7px #52d4ff,inset 0 0 5px #31bfff;animation:tap .52s ease-out forwards}
+@keyframes tap{from{opacity:1;transform:scale(.12)}to{opacity:0;transform:scale(1.55)}}
 [data-motion=off] *::before,[data-motion=off] *::after{transition:none!important;animation:none!important}
 @media print{*,*::before,*::after{animation:none!important;transition:none!important}}
 /* A single Explorer frame with one scrollable strip for all open folders. */
@@ -788,3 +789,109 @@ html:not(.xp) #folder-strip{display:none}
  .feature-list strong{max-width:none}
  .feature-list a+a{border:0;border-top:1px solid #afcef64f}
 }
+
+/* XP selection highlights follow the pointer. Their hit boxes stay put. */
+@media screen{
+ [data-motion=on] :is(#shortcuts,.tiles,.cases,.feature-list,.tool-list) a{
+   position:relative;isolation:isolate;
+   transition:background-color .2s,border-color .2s,box-shadow .24s,scale .14s
+ }
+ [data-motion=on] :is(#shortcuts,.tiles,.cases,.feature-list,.tool-list) a:before{
+   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+   opacity:0;transition:opacity .24s;
+   background:radial-gradient(ellipse 108px 80px at var(--light-x,50%) var(--light-y,38%),#84cfff70,#3c9eff20 65%,transparent)
+ }
+ [data-motion=on] :is(#shortcuts,.tiles,.cases,.feature-list,.tool-list) a:is(:hover,:focus-visible):before{opacity:1}
+ [data-motion=on] #shortcuts a:is(:hover,:focus-visible){
+   border:1px solid #b2e2ff;border-radius:5px;background-color:#247dec78;
+   box-shadow:inset 0 0 13px #a1dcff66,0 3px 15px #0354ad88
+ }
+ [data-motion=on] #shortcuts a:is(:hover,:focus-visible) .ico{filter:drop-shadow(0 4px 5px #03306e) drop-shadow(0 0 6px #b8e8ff90)}
+ [data-motion=on] :is(.tiles,.cases) a:is(:hover,:focus-visible){
+   border-radius:5px;border-color:#609df3;box-shadow:inset 0 1px #fff6,0 4px 10px #02265026
+ }
+ [data-motion=on] :is(.feature-list,.tool-list) a:is(:hover,:focus-visible){
+   box-shadow:inset 4px 0 #ffbf48,inset 0 0 16px #95c8fd24
+ }
+ [data-motion=on] :is(.feature-list,.tool-list) a>span{transition:translate .32s cubic-bezier(.16,.9,.32,1.25)}
+ [data-motion=on] :is(.feature-list,.tool-list) a:is(:hover,:focus-visible)>span{translate:6px 0}
+ [data-motion=on] .feature-list a:is(:hover,:focus-visible):after,
+ [data-motion=on] .featured header a:is(:hover,:focus-visible) span{animation:nudge .7s ease-in-out 2}
+ [data-motion=on] .featured header a:is(:hover,:focus-visible){color:#ffdf93}
+ [data-motion=on] .signature strong{transition:translate .3s,text-shadow .35s}
+ [data-motion=on] .signature:is(:hover,:focus-visible) strong{translate:0 -4px;text-shadow:0 3px 8px #023d8d,0 0 22px #94d4ffcc}
+ [data-motion=on] .signature:is(:hover,:focus-visible)>.ico{transform:rotate(-9deg) scale(1.15)}
+ [data-motion=on] #timepiece:is(:hover,:focus-visible) .dial{animation:clock-tip .65s both}
+ [data-motion=on] #display:is(:hover,:focus-visible) .ico{transform:rotate(95deg) scale(1.19);transition-duration:.48s}
+
+ /* A single sweep of light travels across the beveled buttons. */
+ [data-motion=on] :is(.quick-contact a,.xp-btn,#start,#tasks button){
+   position:relative;overflow:hidden;vertical-align:middle;
+   transition:transform .24s,filter .19s,box-shadow .22s,scale .16s
+ }
+ [data-motion=on] :is(.quick-contact a,.xp-btn,#start,#tasks button):before{
+   content:"";position:absolute;inset:-12% 0;pointer-events:none;
+   background:linear-gradient(110deg,transparent 28%,#fff2 38%,#fffc 49%,#fff3 57%,transparent 70%);
+   transform:translateX(-110%)
+ }
+ [data-motion=on] :is(.quick-contact a,.xp-btn,#start,#tasks button):is(:hover,:focus-visible):before{
+   animation:button-gloss .68s ease-in-out
+ }
+ [data-motion=on] .quick-contact a:is(:hover,:focus-visible){
+   transform:translateY(-5px);box-shadow:inset 0 1px #fff,0 6px 13px #03183980,0 0 12px #a2d7ff77
+ }
+ [data-motion=on] .quick-contact a:first-child:is(:hover,:focus-visible) .ico{animation:nudge .62s ease-in-out 2}
+ [data-motion=on] .quick-contact a[download]:is(:hover,:focus-visible) .ico{animation:paper-drop .65s ease 2}
+ [data-motion=on] .quick-contact a[href^="mailto"]:is(:hover,:focus-visible) .ico{animation:send-mail .76s ease}
+ [data-motion=on] .xp-btn:is(:hover,:focus-visible){
+   transform:translateY(-3px);box-shadow:inset 0 0 2px 2px #ffb846,0 4px 8px #032a6440
+ }
+ [data-motion=on] :is(.quick-contact a,.xp-btn):active{transform:translateY(1px);filter:brightness(.9)}
+ [data-motion=on] .document a:not(.xp-btn,.case-card,[data-pic]){
+   background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;
+   transition:background-size .3s,text-decoration-color .2s
+ }
+ [data-motion=on] .document a:not(.xp-btn,.case-card,[data-pic]):is(:hover,:focus-visible){
+   background-size:100% 2px;text-decoration-color:transparent
+ }
+
+ /* Keep focus and pointer feedback consistent throughout Explorer. */
+ [data-motion=on] .folder-item{position:relative;transform-origin:left bottom;transition:box-shadow .24s,color .2s}
+ [data-motion=on] .folder-item.current:after{
+   content:"";position:absolute;inset:0 3px auto;pointer-events:none;height:3px;
+   background:linear-gradient(90deg,#f89319,#fff8b5,#f89319);animation:tab-line .42s both;transform-origin:left
+ }
+ [data-motion=on] .folder-item:not(.current):is(:hover,:focus-within){box-shadow:inset 0 3px #76b8ff,inset 0 6px 12px #75cbff42}
+ [data-motion=on] :is(.folder-tab,#menu a,#folders a,#folders button,#tray a,#tray button) .ico,
+ [data-motion=on] :is(.tab-close,.bar button,#folder-strip>button,.dots button,#calendar button,#folders summary:after){
+   transition:transform .26s cubic-bezier(.2,.9,.32,1.55),scale .2s,filter .2s,box-shadow .2s
+ }
+ [data-motion=on] :is(.folder-tab,#menu a,#folders a,#folders button,#tray a,#tray button):is(:hover,:focus-visible) .ico{
+   transform:translateY(-2px) rotate(-9deg) scale(1.2)
+ }
+ [data-motion=on] .toolbar button:enabled:is(:hover,:focus-visible) .ico{transform:translateY(-3px) scale(1.18)}
+ [data-motion=on] .toolbar [data-action=back]:enabled:is(:hover,:focus-visible) .ico{transform:translateX(-4px) scale(1.14)}
+ [data-motion=on] .toolbar [data-action=forward]:enabled:is(:hover,:focus-visible) .ico{transform:translateX(4px) scale(1.14)}
+ [data-motion=on] .toolbar [data-action=search]:is(:hover,:focus-visible) .ico{transform:rotate(-20deg) scale(1.23)}
+ [data-motion=on] :is(.tab-close,.bar button,#folder-strip>button,.dots button,#calendar button):enabled:is(:hover,:focus-visible){scale:1.12}
+ [data-motion=on] .bar button[data-action=close]:is(:hover,:focus-visible){box-shadow:0 0 12px #ff7744}
+ [data-motion=on] :is(.menu-row,#menu,.start-grid) :is(button,a){transition:background-color .16s,box-shadow .18s}
+ [data-motion=on] :is(#menu,.start-grid) :is(button,a):is(:hover,:focus-visible){box-shadow:inset 4px 0 #ffbc3d}
+ [data-motion=on] .menu-row button:is(:hover,:focus-visible){box-shadow:inset 0 -3px #ffbc3d}
+ [data-motion=on] #finder :is(input,select){transition:box-shadow .2s}
+ [data-motion=on] #finder :is(input,select):is(:hover,:focus-visible){box-shadow:0 0 0 2px #80baff,0 0 9px #4195ff77}
+ .tap-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #b5f3ff;animation:tap .4s .06s ease-out both}
+}
+@media(max-width:740px),(max-height:530px){
+ [data-motion=on] .feature-list a:is(:hover,:focus-visible)>span{translate:0 -2px}
+}
+@keyframes button-gloss{to{transform:translateX(110%)}}
+@keyframes nudge{50%{translate:5px 0}}
+@keyframes paper-drop{35%{transform:translateY(6px)}68%{transform:translateY(-3px)}}
+@keyframes send-mail{
+ 35%{transform:translate(8px,-6px) rotate(-18deg);opacity:0}
+ 36%{transform:translate(-7px,5px) rotate(12deg);opacity:0}
+ 100%{transform:none;opacity:1}
+}
+@keyframes clock-tip{30%{transform:scale(1.1) rotate(9deg)}65%{transform:scale(1.06) rotate(-5deg)}100%{transform:scale(1.06)}}
+@keyframes tab-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}

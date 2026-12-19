@@ -60,6 +60,9 @@ PASS: Closing a window cannot add a Recycle Bin entry
 PASS: Decorative day and night motion
 PASS: Window movement and taskbar transitions
 PASS: Motion toggle covers scripts and decorative effects
+PASS: Explorer grows from a shortcut and closes towards it
+PASS: Panel entrances and sliding folder tabs
+PASS: Interactive highlights and distinct action buttons
 PASS: Cursor, touch and icon feedback
 PASS: One shared Explorer and taskbar button
 PASS: Folder tabs are labeled and selectable
@@ -116,5 +119,5 @@ PASS: Editing role safely changes portfolio introduction
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 117
+Java checks passed: 120
 Generated 9 expertise areas, 4 pages and 6 assets in docs/

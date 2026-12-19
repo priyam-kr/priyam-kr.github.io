@@ -7,6 +7,7 @@
   const labels = new Map(all("#main > [data-title]").map(s => [s.id,s.dataset.title]));
   const menu = $("#menu"), startMenu = $("#start-menu"), clock = $("#clock");
   const signalDelay = 5000;
+  const surface=$("#surface");
   let booting = true, gesture, lastMenu, timer, alertTimer, audio;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let motion=read("motion")==="on" || (read("motion")!=="off" && !reduced.matches);
@@ -79,6 +80,21 @@
       {opacity:1,transform:"none"}
     ],310,offset+i*34));
   }
+  // Each view has its own entrance. Never replay a cascade down a page the
+  // visitor has already scrolled, or alter any layout or scroll positions.
+  function revealPanel(page,delay=0){
+    if(!motion || scrollPane(page).scrollTop>8)return;
+    const {view,id}=page;
+    const selector=id==="top"?".welcome,.tiles a":
+      id==="work"?"#finder,.case-card:not([hidden])":
+      id==="toolkit"?".tool-list a":
+      ":scope > :is(header,h2,h3,p,ul,ol,div):not([hidden])";
+    const blocks=all(selector,view).slice(0,10);
+    blocks.forEach((block,i)=>animate(block,[
+      {opacity:.08,transform:"translateY(10px)"},
+      {opacity:1,transform:"none"}
+    ],300,delay+Math.min(i*37,222)));
+  }
   function showDesktop(){
     if(!motion || !frame.hidden)return;
     reveal(all("#shortcuts a"),35);
@@ -93,40 +109,62 @@
     return "translate("+(from.left-to.left)+"px,"+(from.top-to.top)+"px) scale("+
       from.width/to.width+"," +from.height/to.height+")";
   }
+  // Scale around the clicked control, including shortcuts near the corners.
+  function launchTransform(anchor,bounds){
+    if(!anchor?.width || !anchor.height)return "translateY(32px) scale(.86)";
+    const scale=narrow.matches ? .24 : .16;
+    const x=anchor.left+anchor.width/2-bounds.left-scale*bounds.width/2;
+    const y=anchor.top+anchor.height/2-bounds.top-scale*bounds.height/2;
+    return "translate("+x+"px,"+y+"px) scale("+scale+")";
+  }
   function enterWindow(w,restoring,source){
+    if(!restoring)w.origin=source;
     if(!motion)return;
     const rect=w.el.getBoundingClientRect();
-    const start=restoring?w.task.getBoundingClientRect():source;
-    let from="translateY(24px) scale(.96)";
-    if(start && start.width && start.height){
-      if(restoring)from=fromRect(start,rect);
-      else{
-        const amount=narrow.matches ? .12 : .28;
-        const x=(start.left+start.width/2-rect.left)*amount;
-        const y=(start.top+start.height/2-rect.top)*amount;
-        from="translate("+x+"px,"+y+"px) scale("+(1-amount)+")";
-      }
+    const from=restoring?fromRect(w.task.getBoundingClientRect(),rect):launchTransform(source,rect);
+    const duration=restoring?340:source?480:360;
+    const opening=animate(w.el,[
+      {opacity:.15,transform:from},
+      {opacity:1,offset:.32},
+      {opacity:1,transform:"none"}
+    ],duration);
+    // Keep the desktop behind a growing window until its last frame.
+    if(opening){
+      surface.classList.add("launching");
+      const finish=()=>{
+        if(w.opening===opening){surface.classList.remove("launching");w.opening=null;}
+      };
+      w.opening=opening;
+      opening.finished.then(finish,finish);
+      // A backgrounded browser can suspend the animation clock mid-launch.
+      setTimeout(()=>{
+        if(transitions.get(w.el)===opening)stopTransition(w.el);
+        finish();
+      },duration+150);
     }
-    animate(w.el,[{opacity:.08,transform:from},{opacity:1,transform:"none"}],restoring?290:260);
     if(restoring)return;
-    const items=all(".tiles a,.case-card:not([hidden]),.tool-list a",selected.view);
-    reveal(items.length?items:all(":scope > .intro,:scope > h2,:scope > .commands",selected.view),50);
-    animate(w.task,[{opacity:.25,transform:"translateY(10px)"},{opacity:1,transform:"none"}]);
+    revealPanel(selected,source?145:75);
+    animate(w.task,[{opacity:.1,transform:"translateY(18px)"},{opacity:1,transform:"none"}],330);
   }
   function leaveWindow(w,closing){
     const el=w.el;
     stopTransition(el);
     let effect;
     if(motion){
-      const target=closing?"translate(5%,5%) scale(.90)":fromRect(w.task.getBoundingClientRect(),el.getBoundingClientRect());
-      effect=animate(el,[{opacity:1,transform:"none"},{opacity:0,transform:target}],closing?165:245,0,"both");
+      const bounds=el.getBoundingClientRect();
+      const target=closing?launchTransform(w.origin,bounds):fromRect(w.task.getBoundingClientRect(),bounds);
+      const duration=closing?285:265;
+      effect=animate(el,[
+        {opacity:1,transform:"none",easing:"cubic-bezier(.46,0,.72,.48)"},
+        {opacity:0,transform:target}
+      ],duration,0,"both");
       if(effect){
         el.classList.add("leaving");
         // An offscreen frame can pause its animation timeline. Finish removing
         // this window even then, without canceling a subsequent reopen.
         setTimeout(()=>{
           if(transitions.get(el)===effect)stopTransition(el);
-        },closing?245:325);
+        },duration+70);
       }
     }
     // A departing window is immediately removed from navigation and hit testing.
@@ -233,6 +271,10 @@
     if(frame.clientWidth-6<=690)folders.classList.toggle("mobile-visible");
     else selected.side=!selected.side;
     syncPanes();
+    if(!folders.hidden && (frame.clientWidth-6>690 || folders.classList.contains("mobile-visible"))){
+      animate(folders,[{opacity:.2,transform:"translateX(-46px)"},{opacity:1,transform:"none"}],335);
+      reveal(all("details:not([hidden])",folders),50);
+    }
   }
   function fitTabs(revealCurrent=true){
     if(frame.hidden||!selected)return;
@@ -290,6 +332,17 @@
   function scrollPane(page){
     return page.id==="top"?$(".home",page.view):page.view;
   }
+  function tabPositions(){
+    if(!motion)return [];
+    return Array.from(strip.children,item=>[item,item.offsetLeft]);
+  }
+  function settleTabs(positions){
+    for(const [item,start] of positions){
+      if(!item.isConnected)continue;
+      const dx=start-item.offsetLeft;
+      if(dx)animate(item,[{transform:"translateX("+dx+"px)"},{transform:"none"}],280);
+    }
+  }
   function attachTab(entry){
     const position=currentTab?order.indexOf(currentTab.id)+1:order.length;
     strip.insertBefore(entry.item,strip.children[position]||null);
@@ -303,6 +356,7 @@
   function selectTab(entry,next,step,entering){
     const prior=selected, previousTab=currentTab;
     const isNew=!entry.item.isConnected;
+    const positions=isNew&&!entering?tabPositions():[];
     if(prior){
       previousTab.history[previousTab.index].scroll=scrollPane(prior).scrollTop;
       if(prior!==next){
@@ -346,10 +400,18 @@
     frame.setAttribute("aria-label",title);
     for(const label of [$(".caption",bar),task])label.replaceChildren(icon(view.dataset.icon),node("span","",title));
     setStatus();
-    if(entering||prior===next)return;
+    if(entering||!motion)return;
+    settleTabs(positions);
+    if(isNew)animate(item,[
+      {opacity:.1,transform:"translateY(14px) scaleX(.65)"},
+      {opacity:1,transform:"none"}
+    ],320);
+    if(prior===next)return;
     const left=step<0 || (previousTab===entry?!next.study:order.indexOf(previousTab.id)>order.indexOf(entry.id));
-    animate(view,[{opacity:.45,transform:"translateX("+(left?-14:14)+"px)"},{opacity:1,transform:"none"}],210);
-    if(isNew)animate(item,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],190);
+    const travel=(left?-1:1)*(narrow.matches?36:64);
+    animate(view,[{opacity:.18,transform:"translateX("+travel+"px)"},{opacity:1,transform:"none"}],325);
+    animate($(".caption .ico",bar),[{transform:"scale(.4) rotate(-20deg)"},{transform:"scale(1.23)"},{transform:"none"}],390);
+    if(isNew || (next.study && !step))revealPanel(next,45);
   }
   function openView(id,{folder,focus=true,source=null,step=0}={}){
     const next=views.get(id);
@@ -395,9 +457,11 @@
     const position=order.indexOf(id);
     if(position<0)return;
     if(order.length===1){hideExplorer(true);return;}
+    const positions=tabPositions();
     order.splice(position,1);tabs.get(id).item.remove();
     if(currentTab.id===id)activateTab(order[Math.min(position,order.length-1)]);
     else {updateTasks();currentTab.tab.focus({preventScroll:true});}
+    settleTabs(positions);
   }
   function hideExplorer(close=false){
     if(frame.hidden)return;
@@ -501,14 +565,20 @@
   function find(){
     const q=$("#query").value.trim().toLowerCase(), c=$("#category").value;
     let count=0;
+    const appeared=[];
     for(const card of all("[data-case]")){
+      const wasHidden=card.hidden;
       const doc=views.get(card.dataset.case).view;
       card.hidden=!!((c&&!card.dataset.category.split(" ").includes(c))||!doc.textContent.toLowerCase().includes(q));
       if(!card.hidden)count++;
+      if(wasHidden && !card.hidden)appeared.push(card);
     }
     const result=count+" practice area"+(count===1?"":"s");
     $("#results").textContent=result;
-    if(selected?.id==="work")setStatus();
+    if(selected?.id==="work"){
+      setStatus();
+      reveal(appeared);
+    }
     $("#empty").hidden=count>0;
   }
   $("#finder").addEventListener("input",find);
@@ -643,6 +713,7 @@
     menu.style.top=clamp(rect.bottom,0,desk.clientHeight-menu.offsetHeight)+"px";
     menu.style.left=clamp(rect.left,0,innerWidth-menu.offsetWidth)+"px";
     lastMenu=b;b.classList.add("selected");b.setAttribute("aria-expanded","true");
+    reveal(all("a,button",menu));
     menu.firstElementChild.focus({preventScroll:true});
   }
   async function copyEmail(){
@@ -668,7 +739,7 @@
         if(!startOpen){
           startMenu.hidden=false;$("#start").setAttribute("aria-expanded","true");
           animate(startMenu,[{opacity:.25,transform:"translateY(18px) scale(.94)"},{opacity:1,transform:"none"}]);
-          reveal(all(".start-grid > div",startMenu));
+          for(const column of all(".start-grid > div",startMenu))reveal(all("a,button",column));
           $("a",startMenu).focus({preventScroll:true});
         }
         break;
@@ -705,6 +776,13 @@
   document.addEventListener("click",e=>{
     const b=e.target.closest("a,button");
     if(!b)return;
+    if(motion && !b.matches(":disabled")){
+      if(e.detail===0 && e.isTrusted){
+        const bounds=b.getBoundingClientRect();
+        spark("tap-ring",bounds.left+bounds.width/2,bounds.top+bounds.height/2);
+      }
+      animate(b,[{scale:".93"},{scale:"1.035",offset:.55},{scale:"1"}],310);
+    }
     if(b.dataset.task){
       dismiss();
       desktop();
@@ -715,11 +793,10 @@
     } else if(b.dataset.action)doAction(b.dataset.action,b);
     else if(b.dataset.signalTab)slide(all("[data-signal-tab]").indexOf(b));
     else if(b.matches("a")){
-      dismiss();
-      if(b.getAttribute("href").startsWith("#")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
-        const id=b.hash.slice(1);if(!views.has(id))return;
+      const id=b.hash.slice(1);
+      if(b.getAttribute("href").startsWith("#") && views.has(id) && !e.ctrlKey && !e.metaKey && !e.shiftKey){
         e.preventDefault();openView(id,{source:b});
-      }
+      }else dismiss();
     }
   });
   document.addEventListener("keydown",e=>{
@@ -795,6 +872,12 @@
     const x=e.clientX,y=e.clientY;
     pointer.style.transform="translate3d("+x+"px,"+y+"px,0)";
     pointer.classList.toggle("over",!!e.target.closest("button,a,select,summary"));
+    const card=e.target.closest("#shortcuts a,.tiles a,.case-card,.feature-list a,.tool-list a");
+    if(card && !gesture){
+      const bounds=card.getBoundingClientRect();
+      card.style.setProperty("--light-x",Math.round(x-bounds.left)+"px");
+      card.style.setProperty("--light-y",Math.round(y-bounds.top)+"px");
+    }
     root.classList.add("using-mouse");
     if(lastPoint&&!gesture){
       const length=Math.hypot(x-lastPoint.x,y-lastPoint.y);
