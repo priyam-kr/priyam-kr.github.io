@@ -89,6 +89,7 @@ a,button,summary,.bar{-webkit-tap-highlight-color:transparent;user-select:none}
 /* XP task pane */
 .explorer{display:flex;flex:1;min-height:0;border:1px solid #7996b9;background:var(--paper)}
 #folders{width:clamp(215px,25.5%,244px);flex-shrink:0;background:var(--side);overflow:auto;padding:15px 13px;scrollbar-width:thin}
+.folders-heading{display:none}
 #folders details{background:var(--pane);border:1px solid #eef3ff;border-radius:5px 5px 0 0;overflow:hidden;font-size:14px;color:var(--link)}
 #folders details:not([hidden])+details{margin-top:14px}
 #folders summary{display:flex;align-items:center;justify-content:space-between;background:var(--pane-title);font-weight:bold;color:var(--navy);padding:5px 9px 5px 11px;line-height:20px;list-style:none}
@@ -219,7 +220,6 @@ hr{border:none;border-top:1px solid var(--stripe);margin:4px 7px}
  .tiles a{font-size:14px}
 }
 @container (max-width:690px){
- #folders{display:none}#folders.mobile-visible{display:block;position:absolute;inset:0 auto 0 0;width:min(245px,100%);z-index:10;box-shadow:3px 3px 8px #07103950}
  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
  .welcome{justify-content:center}
  .welcome img{width:clamp(81px,22cqw,116px)}
@@ -611,6 +611,40 @@ html:not(.xp) #folder-strip{display:none}
 .toolbar>button{flex-shrink:0}
 .explorer{position:relative;overflow:hidden}
 .explorer>[role=tabpanel]{min-width:0}
+/* On narrow screens Folders temporarily occupies the entire reading area.
+   Keeping the tab in layout preserves its scroll position while covered. */
+@media screen{
+ #folders.mobile-visible{
+   position:absolute;inset:0;width:auto;z-index:10;padding:0 10px 10px;
+   background:var(--side) var(--paper);overflow-x:hidden;overscroll-behavior:contain;
+   scroll-padding-top:52px;transform-origin:center top
+ }
+ #folders.mobile-visible ~ [role=tabpanel]{visibility:hidden;pointer-events:none}
+ #folders.mobile-visible .folders-heading{
+   display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;
+   margin:0 -10px 9px;padding:5px 10px;--size:23px;
+   background:linear-gradient(var(--face),var(--pane));color:var(--navy);
+   border-bottom:1px solid var(--line);box-shadow:0 2px 4px #00193c38
+ }
+ .folders-heading strong{gap:8px}
+ .folders-heading button{min-width:70px;min-height:32px;text-align:center;font-weight:bold;font-size:14px}
+ #folders.mobile-visible details:not([hidden])+details{margin-top:9px}
+ #folders.mobile-visible details>div{padding-block:4px}
+ #folders.mobile-visible summary{min-height:34px}
+ #folders.mobile-visible :is(a,button)[data-pic],#folders.mobile-visible .folder-link{min-height:35px;gap:10px;--size:20px}
+ #folders.mobile-visible .lens-content{
+   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center
+ }
+ #folders.mobile-visible .lens small{white-space:normal}
+ #folders.mobile-visible .dots{gap:0}
+ #folders.mobile-visible .dots button{width:29px;height:34px}
+ @container (max-height:664px){
+   #folders.mobile-visible summary{min-height:30px;padding-block:3px}
+   #folders.mobile-visible details:not([hidden])+details{margin-top:7px}
+   #folders.mobile-visible .folders-heading{margin-bottom:7px}
+ }
+ .toolbar [data-action=folders][aria-pressed=true]{background:var(--hover);border-color:var(--stripe);box-shadow:inset 1px 1px 3px #00174433}
+}
 #section-list .folder-link,#menu .folder-link{display:flex;align-items:center;gap:8px;min-height:31px;padding:3px 8px;text-decoration:none;--size:19px;color:inherit}
 #section-list .folder-link{padding:3px 0}
 #menu .folder-link:hover{color:white}

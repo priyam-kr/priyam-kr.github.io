@@ -36,6 +36,8 @@ PASS: Diagnostic tool present across all content pages: WinDbg
 PASS: Diagnostic tool present across all content pages: ANTS Memory Profiler
 PASS: Responsive window and print styles
 PASS: Current stylesheet and script versions
+PASS: Narrow Folders view covers the whole reading area and blocks the underlying page
+PASS: Done and Back return from mobile Folders without navigating the active tab
 PASS: Phone windows bounded by safe area and taskbar
 PASS: Visual viewport and session restore hooks
 PASS: Bounded Explorer content column
@@ -119,5 +121,5 @@ PASS: Editing role safely changes portfolio introduction
 PASS: Broken local link stops the build
 PASS: Duplicate IDs stop the build
 PASS: Excluded portfolio content stops the build
-Java checks passed: 120
+Java checks passed: 122
 Generated 9 expertise areas, 4 pages and 6 assets in docs/

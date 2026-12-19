@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://priyam-kr.github.io/case-studies.html">
 <link rel="canonical" href="https://priyam-kr.github.io/case-studies.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=xp9">
+<link rel="stylesheet" href="assets/style.css?v=xp10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Priyam Kumar", "jobTitle": "QA Testing Engineer", "email": "priyamkr91@gmail.com", "sameAs": ["https://www.linkedin.com/in/priyamkr91/"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "G.L. Bajaj Institute of Technology and Management"}, "knowsAbout": ["Software testing", "Database migration testing", "Broadcast workflows", "Windows diagnostics", "UMDH heap-delta analysis", "ANTS Memory Profiler", "GFlags", "ProcDump", "Regression testing", "AutoIt v3", "Batch scripting", "PowerShell"]}</script>
-<script defer src="assets/site.js?v=xp9"></script>
+<script defer src="assets/site.js?v=xp10"></script>
 </head>
 <body data-initial="work">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
@@ -210,7 +210,7 @@
     <button data-action="forward" data-pic="forward" aria-label="Forward" title="Forward"></button>
     <button data-action="up" data-pic="up" title="Up to Desktop" aria-label="Up to Desktop"></button>
     <i></i><button data-action="search" data-pic="search">Search</button>
-    <button data-action="folders" data-pic="folder" aria-pressed="true">Folders</button>
+    <button data-action="folders" data-pic="folder" aria-controls="folders" aria-pressed="true">Folders</button>
     <i></i><button data-menu="Views" data-pic="views" aria-label="Change view" title="Change view"></button>
   </div>
   <div class="address">
@@ -230,7 +230,11 @@
     <button data-menu="NewTab" title="Open folder in a new tab" aria-label="Open folder in a new tab" aria-expanded="false">+</button>
   </div>
   <div class="explorer">
-    <aside id="folders">
+    <aside id="folders" aria-label="Folders">
+      <header class="folders-heading">
+        <strong data-pic="folder">Folders</strong>
+        <button type="button" class="xp-btn" data-action="done-folders">Done</button>
+      </header>
       <details id="section-list" hidden open><summary>Portfolio folders</summary><div></div></details>
       <details open>
         <summary>Portfolio Tasks</summary>

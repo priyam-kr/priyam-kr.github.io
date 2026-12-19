@@ -28,3 +28,9 @@ The one-page PDF was rendered for visual review. The public résumé text and li
 ## Interaction animation checks
 
 The animation run passed 104 checks across the same four simulated layouts. It covered shortcut launch position, opening and closing, content entrances, tab movement, history, the folder pane, rapid close and reopen, minimizing, restoring, the Start menu, theme switching and pausing and resuming motion. All 141 navigation checks passed again. Mouse checks in the desktop preview covered shortcut highlights, a résumé button, a featured example and an expertise card.
+
+## Mobile Folders view
+
+Open My Portfolio, then choose View → Toggle folders. On a narrow screen, Folders should cover the entire reading area from the first frame. The tab strip and taskbar stay visible. Try Done, Back, Escape, the Folders toolbar button and View → Toggle folders a second time. Each should return to the same page without changing the reading position. On a wide screen, check that the sidebar and document remain side by side.
+
+All 101 Folders checks passed in Chromium at 320×568, 354×644, 393×672, 698×760, 699×695, 844×390 and 1280×720. The checks included switching between narrow and wide layouts. The 141 navigation checks, 104 animation checks and 122 Java checks also passed. The mobile layouts were simulated. The Instagram browser on iOS was not tested directly.

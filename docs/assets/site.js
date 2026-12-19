@@ -201,6 +201,8 @@
   tasks.append(task);
   $("[data-pic]",status).prepend(icon("desktop"));
   const tools=$(".toolbar");
+  const foldersButton=$("[data-action=folders]",tools);
+  const doneFolders=$("[data-action=done-folders]",folders);
   tools.append($(".address"));
   $("#top").append($(".home"));
   frame.append(bar,$(".menu-row"),tools,$("#folder-strip"),columns,status);
@@ -258,23 +260,40 @@
       left:Math.round(clamp(left,0,W-width))+"px",top:Math.round(clamp(top,0,H-height))+"px"});
     w.placed=true;
   }
+  const compactExplorer=()=>columns.offsetWidth<=690;
+  const foldersCoverPage=()=>folders.classList.contains("mobile-visible");
   function syncPanes(){
     if(!selected||frame.hidden)return;
-    const small=frame.clientWidth-6<=690;
+    const small=compactExplorer();
     if(!small)folders.classList.remove("mobile-visible");
-    folders.hidden=!small&&!selected.side;
+    const cover=foldersCoverPage();
+    folders.hidden=small?!cover:!selected.side;
+    selected.view.inert=cover;
     $("#section-list").hidden=selected.id==="top";
-    $("[data-action=folders]").setAttribute("aria-pressed",small?folders.classList.contains("mobile-visible"):!folders.hidden);
+    foldersButton.setAttribute("aria-pressed",String(!folders.hidden));
+    $("[data-action=back]",tools).disabled=!cover&&currentTab.index===0;
+    $("[data-action=forward]",tools).disabled=cover||currentTab.index+1>=currentTab.history.length;
+    setStatus();
   }
   function toggleFolders(){
-    if(!selected)return;
-    if(frame.clientWidth-6<=690)folders.classList.toggle("mobile-visible");
+    if(!selected||frame.hidden)return;
+    const small=compactExplorer();
+    if(small)folders.classList.toggle("mobile-visible");
     else selected.side=!selected.side;
     syncPanes();
-    if(!folders.hidden && (frame.clientWidth-6>690 || folders.classList.contains("mobile-visible"))){
-      animate(folders,[{opacity:.2,transform:"translateX(-46px)"},{opacity:1,transform:"none"}],335);
-      reveal(all("details:not([hidden])",folders),50);
+    if(folders.hidden){
+      stopTransition(folders);
+      foldersButton.focus({preventScroll:true});
+      return;
     }
+    if(small){
+      folders.scrollTop=0;
+      doneFolders.focus({preventScroll:true});
+    }
+    // A covering panel must remain opaque and fill the window on every frame.
+    const from=small?{transform:"scale(1.03)"}:{opacity:.2,transform:"translateX(-46px)"};
+    animate(folders,[from,{opacity:1,transform:"none"}],335);
+    reveal(all("details:not([hidden])",folders),50);
   }
   function fitTabs(revealCurrent=true){
     if(frame.hidden||!selected)return;
@@ -300,8 +319,6 @@
     task.setAttribute("aria-pressed",String(visible));
     $("#surface").classList.toggle("busy",visible);
     $("#surface").inert=visible&&(narrow.matches||frame.classList.contains("max"));
-    $("[data-action=back]").disabled=!visible||!currentTab||currentTab.index===0;
-    $("[data-action=forward]").disabled=!visible||!currentTab||currentTab.index+1>=currentTab.history.length;
     syncPanes();fitTabs();
   }
   function address(id){
@@ -314,6 +331,7 @@
   }
   function setStatus(){
     if(!selected)return;
+    if(foldersCoverPage()){$("span",status).textContent="Folders";return;}
     const {id,title}=selected;
     $("span",status).textContent=id==="top"?"6 objects":id==="work"?$("#results").textContent:id==="bin"?"0 objects":title;
   }
@@ -399,7 +417,6 @@
     task.title=title;task.setAttribute("aria-label",title);
     frame.setAttribute("aria-label",title);
     for(const label of [$(".caption",bar),task])label.replaceChildren(icon(view.dataset.icon),node("span","",title));
-    setStatus();
     if(entering||!motion)return;
     settleTabs(positions);
     if(isNew)animate(item,[
@@ -532,7 +549,6 @@
     if(!e.target.closest(".popup,[data-menu],#start,[data-action=clock]"))dismiss();
     const el=e.target.closest(".window");
     if(!el)return;
-    if(!e.target.closest("#folders,[data-action=folders]")){$("#folders").classList.remove("mobile-visible");syncPanes();}
     const handle=e.target.closest(".bar,.grip");
     if(!handle||narrow.matches||el.classList.contains("max")||e.button!==0||e.target.closest("button"))return;
     stopTransition(el);
@@ -753,9 +769,9 @@
         notice("Window sounds "+(sound?"on":"off"));break;
       case "theme":setTheme(root.dataset.theme!=="dark");store("desktop-theme",root.dataset.theme);break;
       case "motion":setMotion(!motion);store("motion",root.dataset.motion);break;
-      case "folders":toggleFolders();break;
+      case "folders":case "done-folders":toggleFolders();break;
       case "list":case "icons":
-        if(selected?.id!=="top")openView("top");
+        if(selected?.id!=="top"||foldersCoverPage())openView("top");
         $(".home").classList.toggle("list-view",id==="list");break;
       case "show":desktop();break;
       case "close":hideExplorer(true);break;
@@ -765,7 +781,7 @@
         strip.scrollBy({left:(id==="scroll-left"?-1:1)*Math.max(112,strip.clientWidth*.65),behavior:motion?"smooth":"auto"});break;
       case "min":hideExplorer();break;
       case "max":maximize(explorer);break;
-      case "back":navigate(-1);break;
+      case "back":if(foldersCoverPage())toggleFolders();else navigate(-1);break;
       case "forward":navigate(1);break;
       case "go":openView(path.value);break;
       case "search":openView("work");$("#query").focus();$("#query").select();break;
@@ -805,7 +821,7 @@
       else if(!startMenu.hidden){dismiss();$("#start").focus();}
       else if(!$("#calendar").hidden)dismiss();
       else if(e.target===$("#query")&&$("#query").value)return;
-      else if(folders.classList.contains("mobile-visible")){folders.classList.remove("mobile-visible");syncPanes();}
+      else if(foldersCoverPage()&&!frame.hidden)toggleFolders();
       else if(!frame.hidden)closeTab(currentTab.id);
     }
     if(e.altKey&&e.key==="F3"){e.preventDefault();doAction("search");}
